@@ -1,8 +1,8 @@
-# RVA Quote Desk
+# RVA Cover Prep
 
-Homeowner request site for Richmond City, Henrico, Chesterfield, and Hanover. Visitors submit a quote request. Leads are stored for the owner and shared with partner companies.
+Free referral site for Richmond City, Henrico, Chesterfield, and Hanover. Visitors can send a short Quick Quote, a home-service request, or an insurance request. Leads are stored for the owner and may be shared with partner contractors or partner insurance agents and companies.
 
-This site is not a contractor and does not impersonate a local company.
+This site is not a contractor, an insurance company, or an insurance agent. It does not give quotes or insurance advice, and it cannot guarantee that an insurer will accept or renew a policy.
 
 ## Run locally
 
@@ -17,7 +17,7 @@ Locally, data is stored in `.pglite/`. On the published app, data is stored in t
 
 ## Add a niche
 
-Add an entry to `src/lib/niches.ts`. The home page, navigation, landing page, and form are driven by that list.
+Add an entry to `src/lib/niches.ts` or `src/lib/insurance-niches.ts`. The home page, landing page, form, and admin filter are driven by that list.
 
 ## Admin
 

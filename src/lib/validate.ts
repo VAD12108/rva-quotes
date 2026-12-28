@@ -53,8 +53,10 @@ export function validateLead(input: LeadInput): { ok: true; lead: ValidLead } | 
   }
 
   const cleaned: Record<string, string | string[]> = {};
+  const quickQuote = asString(input.fields.source).trim() === "quick-quote";
 
   for (const field of niche.fields) {
+    if (quickQuote) continue;
     if (field.type === "file") continue;
     const raw = input.fields[field.name];
 
@@ -93,9 +95,11 @@ export function validateLead(input: LeadInput): { ok: true; lead: ValidLead } | 
     cleaned[field.name] = value;
   }
 
-  const name = asString(cleaned.name);
-  if (name && (name.length < 2 || name.length > 80)) {
+  const name = asString(quickQuote ? input.fields.name : cleaned.name).trim();
+  if (name.length < 2 || name.length > 80) {
     errors.name = "Enter your name.";
+  } else {
+    cleaned.name = name;
   }
 
   const phone = normalizePhone(asString(input.fields.phone));
@@ -114,6 +118,8 @@ export function validateLead(input: LeadInput): { ok: true; lead: ValidLead } | 
   if (consent !== "yes" && consent !== "on" && consent !== "true") {
     errors.consent = "Please agree to be contacted about this request.";
   }
+
+  if (quickQuote) cleaned.source = "quick-quote";
 
   if (input.photo) {
     if (!["image/jpeg", "image/png", "image/webp"].includes(input.photo.mime)) {

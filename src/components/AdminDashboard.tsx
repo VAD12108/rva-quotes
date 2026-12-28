@@ -141,7 +141,10 @@ export function AdminDashboard({ viewerLabel }: { viewerLabel: string }) {
               {leads.map((lead) => (
                 <tr key={lead.id}>
                   <td>{new Date(lead.created_at).toLocaleString()}</td>
-                  <td>{lead.niche}</td>
+                  <td>
+                    {lead.niche}
+                    {lead.fields.source === "quick-quote" ? <div className="pill">Quick quote</div> : null}
+                  </td>
                   <td>{lead.name}</td>
                   <td>
                     {lead.phone}

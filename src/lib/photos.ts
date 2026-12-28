@@ -112,4 +112,11 @@ export const nichePhoto: Record<string, string> = {
   foundation: "foundation",
   gutters: "gutters",
   "home-cleaning": "cleaning",
+  homeowners: "monument",
+  auto: "cleaning",
+  "home-auto": "home",
+  landlord: "foundation",
+  condo: "gutters",
+  renters: "roofing",
+  "prep-check": "monument",
 };

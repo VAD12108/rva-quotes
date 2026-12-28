@@ -60,6 +60,13 @@ export default async function NichePage({ params }: { params: Promise<{ slug: st
               ))}
             </ul>
             <p className="muted">{niche.localNote}</p>
+            {niche.category === "insurance" || niche.category === "prep" ? (
+              <p className="muted">
+                RVA Cover Prep is a free referral service. We are not an insurance company or agent, we do not
+                give quotes or insurance advice, and we cannot guarantee that any insurer will accept or renew a
+                policy. Partner insurance agents and companies are licensed providers.
+              </p>
+            ) : null}
           </div>
           <div id="request">
             <LeadForm niche={niche} />

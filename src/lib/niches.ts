@@ -1,32 +1,7 @@
-export type FieldOption = { value: string; label: string };
+import { insuranceNiches as insuranceNicheList } from "./insurance-niches";
+import type { FieldOption, Niche, NicheField } from "./niche-types";
 
-export type NicheField = {
-  name: string;
-  label: string;
-  type: "select" | "radio" | "checkboxes" | "text" | "tel" | "email" | "zip" | "file" | "date";
-  required: boolean;
-  options?: FieldOption[];
-  hint?: string;
-  maxLength?: number;
-};
-
-export type NicheFaq = { q: string; a: string };
-
-export type Niche = {
-  slug: string;
-  name: string;
-  navLabel: string;
-  tone: "urgent" | "standard";
-  eyebrow: string;
-  headline: string;
-  subhead: string;
-  cta: string;
-  summary: string;
-  points: string[];
-  localNote: string;
-  fields: NicheField[];
-  faq: NicheFaq[];
-};
+export type { FieldOption, Niche, NicheFaq, NicheField } from "./niche-types";
 
 const propertyTypes: FieldOption[] = [
   { value: "single-family", label: "Single-family" },
@@ -62,14 +37,17 @@ export const niches: Niche[] = [
     slug: "water-damage",
     name: "Water damage and mold",
     navLabel: "Water and mold",
+    shortLabel: "Water and mold",
+    icon: "water",
+    category: "home",
     tone: "urgent",
-    eyebrow: "Urgent request",
-    headline: "Water in the house, or mold after a leak?",
+    eyebrow: "Insurance readiness",
+    headline: "Past leaks, standing water, or mold?",
     subhead:
-      "Tell us what happened at your Richmond-area property. Partner companies that handle water damage and mold can follow up. This site does not send a crew.",
+      "Water damage and mold are common items an insurer may ask about. Tell us what happened. Partner companies can follow up. This site does not send a crew or decide coverage.",
     cta: "Request water or mold help",
     summary:
-      "For leaks, flooding, sewage backups, storm water, mold, and fire or smoke damage in Richmond City, Henrico, Chesterfield, and Hanover.",
+      "Document and address leaks, backups, storm water, and mold before a policy review.",
     points: [
       "Say whether water is still standing and which rooms are affected.",
       "Note if the problem is an emergency so a partner can judge how soon to call.",
@@ -174,7 +152,7 @@ export const niches: Niche[] = [
     faq: [
       {
         q: "Does this site send a restoration crew?",
-        a: "No. RVA Quote Desk collects your request and shares it with partner companies. A partner may call, text, or email you. Arrival times and pricing come from that company, not from this site.",
+        a: "No. RVA Cover Prep collects your request and shares it with partner companies. A partner may call, text, or email you. Arrival times and pricing come from that company, not from this site.",
       },
       {
         q: "What should I do while I wait for a call?",
@@ -194,14 +172,17 @@ export const niches: Niche[] = [
     slug: "roofing",
     name: "Roofing",
     navLabel: "Roofing",
+    shortLabel: "Roof",
+    icon: "roof",
+    category: "home",
     tone: "standard",
-    eyebrow: "Roofing request",
-    headline: "Leak, storm damage, or a roof that is due?",
+    eyebrow: "Insurance readiness",
+    headline: "Roof age or condition holding up a policy?",
     subhead:
-      "Describe the roof and the work you need. Partner roofing companies serving the Richmond area can follow up with you.",
+      "Insurers often look at roof age and visible wear. Describe the roof and the work you need. Partner roofing companies can follow up. This site does not inspect the roof or promise a renewal.",
     cta: "Request a roofing quote",
     summary:
-      "Repair, replacement, leaks, storm or wind damage, inspections, and gutters for homes and other properties around Richmond.",
+      "Repair, replacement, leaks, and inspections when roof age or condition may affect coverage.",
     points: [
       "Tell us the roof type if you know it, or choose not sure.",
       "Say how soon you need the work, from an active leak to research only.",
@@ -304,14 +285,17 @@ export const niches: Niche[] = [
     slug: "foundation",
     name: "Foundation and crawl space",
     navLabel: "Foundation",
+    shortLabel: "Foundation",
+    icon: "foundation",
+    category: "home",
     tone: "standard",
-    eyebrow: "Foundation and crawl space",
-    headline: "Cracks, settling, or a wet crawl space?",
+    eyebrow: "Insurance readiness",
+    headline: "Cracks, settling, or a damp crawl space?",
     subhead:
-      "Describe what you are seeing under or around the house. Partner companies that inspect foundations and crawl spaces in the Richmond area can follow up.",
+      "Foundation movement and crawl-space moisture can come up in a property review. Describe what you see. Partner companies can follow up. This site does not inspect the house.",
     cta: "Request a foundation quote",
     summary:
-      "Foundation cracks, settling, sticking doors, bowing walls, and wet, musty, or moldy crawl spaces.",
+      "Cracks, settling, and wet or musty crawl spaces that may matter before a policy review.",
     points: [
       "Note the foundation type if you know it: crawl space, basement, or slab.",
       "Mention standing water or mold so a partner knows moisture may be involved.",
@@ -414,14 +398,17 @@ export const niches: Niche[] = [
     slug: "gutters",
     name: "Gutter cleaning",
     navLabel: "Gutters",
+    shortLabel: "Gutters",
+    icon: "gutters",
+    category: "home",
     tone: "standard",
-    eyebrow: "Gutter request",
-    headline: "Clogged gutters, or time to add guards?",
+    eyebrow: "Insurance readiness",
+    headline: "Clogged gutters or debris on the roof edge?",
     subhead:
-      "Tell us what the gutters need. Partner companies that clean, repair, and replace gutters around Richmond can follow up.",
+      "Blocked gutters and roof debris are maintenance items an inspector may note. Tell us what the gutters need. Partner companies can follow up.",
     cta: "Request gutter help",
     summary:
-      "Gutter cleaning, guard installation, repair, and replacement for homes in Richmond City, Henrico, Chesterfield, and Hanover.",
+      "Cleaning, guards, repair, and replacement so water can leave the roof and foundation.",
     points: [
       "Say whether you need cleaning, guards, a repair, or a replacement.",
       "Stories and the last cleaning help a partner judge the visit.",
@@ -523,14 +510,17 @@ export const niches: Niche[] = [
     slug: "home-cleaning",
     name: "Home cleaning",
     navLabel: "Cleaning",
+    shortLabel: "Cleaning",
+    icon: "cleaning",
+    category: "home",
     tone: "standard",
-    eyebrow: "Home cleaning request",
-    headline: "Need a standard clean, a deep clean, or a move-out?",
+    eyebrow: "Insurance readiness",
+    headline: "Need the house cleaned before a visit or move?",
     subhead:
-      "Describe the home and the kind of cleaning you want. Partner cleaning companies in the Richmond area can follow up.",
+      "A clean, accessible house makes it easier to see moisture, damage, and deferred maintenance. Describe the cleaning you want. Partner companies can follow up.",
     cta: "Request a cleaning quote",
     summary:
-      "Standard, deep, move-in or move-out, post-construction, and recurring home cleaning.",
+      "Standard, deep, move-out, and post-work cleaning before an inspection or renewal.",
     points: [
       "Choose the service type and how often you want it.",
       "Bedrooms, bathrooms, and pets help a partner size the visit.",
@@ -629,11 +619,43 @@ export const niches: Niche[] = [
       },
     ],
   },
+  ...insuranceNicheList,
+  {
+    slug: "prep-check",
+    name: "Insurance prep check",
+    navLabel: "Prep check",
+    shortLabel: "Not sure",
+    icon: "home",
+    category: "prep",
+    tone: "standard",
+    eyebrow: "Insurance prep",
+    headline: "Not sure what the house needs?",
+    subhead: "Start with the readiness check, or send a short request and a partner can follow up.",
+    cta: "Send a prep request",
+    summary: "A short request when the homeowner is not sure which service or policy to ask about.",
+    points: ["Tell us how to reach you.", "A partner may follow up.", "You can add details later."],
+    localNote: "Requests are meant for Richmond City, Henrico, Chesterfield, and Hanover.",
+    fields: [
+      { name: "zip", label: "ZIP code", type: "zip", required: true },
+      { name: "name", label: "Name", type: "text", required: true, maxLength: 80 },
+      { name: "phone", label: "Phone", type: "tel", required: true },
+      { name: "email", label: "Email", type: "email", required: true, maxLength: 120 },
+    ],
+    faq: [
+      {
+        q: "What if I am not sure what I need?",
+        a: "Send the short request or take the readiness check. Neither one is an insurance quote.",
+      },
+    ],
+  },
 ];
 
 export function getNiche(slug: string): Niche | undefined {
   return niches.find((niche) => niche.slug === slug);
 }
+
+export const homeNiches = niches.filter((niche) => niche.category === "home");
+export const insuranceNiches = niches.filter((niche) => niche.category === "insurance");
 
 export const LEAD_STATUSES = ["new", "sold", "contacted", "rejected"] as const;
 export type LeadStatus = (typeof LEAD_STATUSES)[number];

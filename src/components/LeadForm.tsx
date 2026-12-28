@@ -5,9 +5,19 @@ import Link from "next/link";
 import type { Niche, NicheField } from "@/lib/niches";
 import { isRichmondAreaZip } from "@/lib/zips";
 
-const CONTACT_FIELDS = new Set(["zip", "name", "phone", "email", "street_address", "best_time", "photo"]);
+const CONTACT_FIELDS = new Set([
+  "zip",
+  "name",
+  "phone",
+  "email",
+  "street_address",
+  "property_address",
+  "best_time",
+  "photo",
+]);
 
-function stepFor(field: NicheField): 1 | 2 {
+function stepFor(field: NicheField, niche: Niche): 1 | 2 {
+  if (niche.category === "prep" && field.name === "zip") return 1;
   return CONTACT_FIELDS.has(field.name) ? 2 : 1;
 }
 
@@ -35,7 +45,7 @@ export function LeadForm({ niche }: { niche: Niche }) {
     const nextErrors: Record<string, string> = {};
     const data = new FormData(form);
     for (const field of fields) {
-      if (stepFor(field) !== current) continue;
+      if (stepFor(field, niche) !== current) continue;
       if (field.type === "checkboxes") {
         if (field.required && data.getAll(field.name).length === 0) {
           nextErrors[field.name] = "Choose at least one option.";
@@ -129,7 +139,7 @@ export function LeadForm({ niche }: { niche: Niche }) {
 
       {fields.map((field) => {
         const error = errors[field.name];
-        const hidden = stepFor(field) !== step;
+        const hidden = stepFor(field, niche) !== step;
         if (field.type === "checkboxes") {
           return (
             <fieldset className="field" key={field.name} hidden={hidden}>
@@ -234,8 +244,10 @@ export function LeadForm({ niche }: { niche: Niche }) {
         <label className="consent">
           <input type="checkbox" name="consent" value="yes" />
           <span>
-            I agree to be contacted by phone, text, or email by RVA Quote Desk and its partner companies about my
-            request. Message and data rates may apply. Consent is not a condition of purchase. See the{" "}
+            {niche.category === "insurance" || niche.category === "prep"
+              ? "I agree to be contacted by phone, text, or email by RVA Cover Prep and its partner companies, including partner insurance agents and companies, about my request."
+              : "I agree to be contacted by phone, text, or email by RVA Cover Prep and its partner companies about my request."}{" "}
+            Message and data rates may apply. Consent is not a condition of purchase. See the{" "}
             <Link href="/privacy">Privacy Policy</Link> and <Link href="/terms">Terms</Link>.
           </span>
         </label>
@@ -255,7 +267,9 @@ export function LeadForm({ niche }: { niche: Niche }) {
         </button>
       </div>
       <p className="hint">
-        RVA Quote Desk shares this request with partner companies. We do not perform the work ourselves.
+        {niche.category === "insurance" || niche.category === "prep"
+          ? "RVA Cover Prep shares this request with partner companies, including partner insurance agents and companies when the request is about coverage. We do not quote insurance or give insurance advice."
+          : "RVA Cover Prep shares this request with partner companies. We do not perform the work ourselves."}
       </p>
     </form>
   );

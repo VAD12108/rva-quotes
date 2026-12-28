@@ -16,18 +16,18 @@ const sans = Source_Sans_3({
 
 export const metadata: Metadata = {
   title: {
-    default: "RVA Quote Desk",
-    template: "%s · RVA Quote Desk",
+    default: "RVA Cover Prep",
+    template: "%s · RVA Cover Prep",
   },
   description:
-    "Request a quote for water damage, roofing, foundation, gutter, or home cleaning work in Richmond, Henrico, Chesterfield, and Hanover.",
+    "A free Richmond referral service for insurance readiness and home or insurance quote requests. Not an insurance company or agent.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
       <head>
-        <meta property="og:title" content="RVA Quote Desk" />
+        <meta property="og:title" content="RVA Cover Prep" />
         <meta property="og:image" content="/og.jpg" />
         <meta property="og:image:type" content="image/jpeg" />
         <meta property="og:image:width" content="1200" />
