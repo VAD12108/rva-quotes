@@ -12,7 +12,7 @@ export default async function ThankYouPage({
   const niche = slug ? getNiche(slug) : undefined;
 
   return (
-    <main className="legal">
+    <main className="legal" id="content">
       <div className="wrap card">
         <p className="eyebrow">Request received</p>
         <h1>Thank you. Your request is in.</h1>

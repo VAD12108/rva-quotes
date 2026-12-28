@@ -1,11 +1,17 @@
 import Link from "next/link";
+import { Photo } from "@/components/Photo";
+import { StickyCta } from "@/components/SiteChrome";
 import { niches } from "@/lib/niches";
+import { nichePhoto } from "@/lib/photos";
 
 export default function HomePage() {
   return (
-    <main>
-      <section className="hero">
-        <div className="wrap">
+    <main id="content">
+      <link rel="preload" as="image" href="/photos/home-800.webp" type="image/webp" media="(max-width: 800px)" />
+      <link rel="preload" as="image" href="/photos/home-1400.webp" type="image/webp" media="(min-width: 801px)" />
+      <section className="hero-photo">
+        <Photo id="home" priority sizes="100vw" />
+        <div className="wrap hero-copy">
           <p className="eyebrow">Richmond, Henrico, Chesterfield, Hanover</p>
           <h1>Tell us what the house needs. Local companies can follow up.</h1>
           <p className="lede">
@@ -22,19 +28,26 @@ export default function HomePage() {
       </section>
 
       <section className="section" id="services">
-        <div className="wrap grid services">
-          {niches.map((niche) => (
-            <article className="card" key={niche.slug}>
-              <p className="eyebrow">{niche.eyebrow}</p>
-              <h2>{niche.name}</h2>
-              <p className="muted">{niche.summary}</p>
-              <p>
-                <Link className="button" href={`/${niche.slug}`}>
-                  {niche.cta}
-                </Link>
-              </p>
-            </article>
-          ))}
+        <div className="wrap">
+          <h2>Request a quote</h2>
+          <p className="muted">Each service has its own short form. Start with the job that matches the house.</p>
+          <div className="grid services" style={{ marginTop: 18 }}>
+            {niches.map((niche) => (
+              <article className="card service-card" key={niche.slug}>
+                <Photo id={nichePhoto[niche.slug]} sizes="(min-width: 1040px) 33vw, (min-width: 800px) 50vw, 100vw" />
+                <div className="card-body">
+                  <p className="eyebrow">{niche.eyebrow}</p>
+                  <h3>{niche.name}</h3>
+                  <p className="muted">{niche.summary}</p>
+                  <p>
+                    <Link className="button" href={`/${niche.slug}`}>
+                      {niche.cta}
+                    </Link>
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -59,15 +72,23 @@ export default function HomePage() {
       </section>
 
       <section className="section">
-        <div className="wrap card">
-          <h2>Serving the Richmond area</h2>
-          <p className="muted">
-            Requests are intended for Richmond City and Henrico, Chesterfield, and Hanover counties, including
-            places such as the Fan, Church Hill, Scott’s Addition, Short Pump, Glen Allen, Midlothian, Chester,
-            Mechanicsville, and Ashland.
-          </p>
+        <div className="wrap place-band">
+          <Photo id="monument" sizes="(min-width: 800px) 40vw, 100vw" />
+          <div className="card">
+            <h2>Serving the Richmond area</h2>
+            <p className="muted">
+              Requests are intended for Richmond City and Henrico, Chesterfield, and Hanover counties, including
+              places such as the Fan, Church Hill, Scott’s Addition, Short Pump, Glen Allen, Midlothian, Chester,
+              Mechanicsville, and Ashland.
+            </p>
+            <p className="muted">
+              We do not invent reviews, license numbers, or response times. A partner company decides whether and
+              when to contact you.
+            </p>
+          </div>
         </div>
       </section>
+      <StickyCta href="#services" label="Request a quote" />
     </main>
   );
 }

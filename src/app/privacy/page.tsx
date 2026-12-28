@@ -2,7 +2,7 @@ export const metadata = { title: "Privacy Policy" };
 
 export default function PrivacyPage() {
   return (
-    <main className="legal">
+    <main className="legal" id="content">
       <div className="wrap">
         <h1>Privacy Policy</h1>
         <p>Last updated: December 28, 2026</p>

@@ -80,7 +80,7 @@ export function AdminDashboard({ viewerLabel }: { viewerLabel: string }) {
   }
 
   return (
-    <main className="section">
+    <main className="section" id="content">
       <div className="wrap">
         <p className="eyebrow">Owner dashboard</p>
         <h1>Leads</h1>

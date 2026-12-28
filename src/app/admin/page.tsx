@@ -9,7 +9,7 @@ export default async function AdminPage() {
   const identity = await getIdentity(await headers());
   if (!identity.verified || identity.kind !== "person") {
     return (
-      <main className="legal">
+      <main className="legal" id="content">
         <div className="wrap card">
           <h1>Owner sign-in required</h1>
           <p>

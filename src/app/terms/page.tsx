@@ -2,7 +2,7 @@ export const metadata = { title: "Terms" };
 
 export default function TermsPage() {
   return (
-    <main className="legal">
+    <main className="legal" id="content">
       <div className="wrap">
         <h1>Terms</h1>
         <p>Last updated: December 28, 2026</p>

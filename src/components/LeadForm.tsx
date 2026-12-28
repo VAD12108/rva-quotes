@@ -2,12 +2,17 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import type { Niche } from "@/lib/niches";
+import type { Niche, NicheField } from "@/lib/niches";
 import { isRichmondAreaZip } from "@/lib/zips";
 
+const CONTACT_FIELDS = new Set(["zip", "name", "phone", "email", "street_address", "best_time", "photo"]);
+
+function stepFor(field: NicheField): 1 | 2 {
+  return CONTACT_FIELDS.has(field.name) ? 2 : 1;
+}
+
 export function LeadForm({ niche }: { niche: Niche }) {
-  const router = useRouter();
+  const [step, setStep] = useState<1 | 2>(1);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [zipWarning, setZipWarning] = useState("");
   const [formError, setFormError] = useState("");
@@ -26,11 +31,63 @@ export function LeadForm({ niche }: { niche: Niche }) {
     }
   }
 
+  function validateStep(form: HTMLFormElement, current: 1 | 2): boolean {
+    const nextErrors: Record<string, string> = {};
+    const data = new FormData(form);
+    for (const field of fields) {
+      if (stepFor(field) !== current) continue;
+      if (field.type === "checkboxes") {
+        if (field.required && data.getAll(field.name).length === 0) {
+          nextErrors[field.name] = "Choose at least one option.";
+        }
+        continue;
+      }
+      if (field.type === "file") continue;
+      const value = String(data.get(field.name) ?? "").trim();
+      if (field.required && !value) nextErrors[field.name] = "This field is required.";
+    }
+    if (current === 2) {
+      const phone = String(data.get("phone") ?? "").replace(/\D/g, "");
+      if (phone.length !== 10 && !(phone.length === 11 && phone.startsWith("1"))) {
+        nextErrors.phone = "Enter a 10-digit phone number.";
+      }
+      const email = String(data.get("email") ?? "").trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) nextErrors.email = "Enter a valid email address.";
+      const zip = String(data.get("zip") ?? "").trim();
+      if (!/^\d{5}$/.test(zip)) nextErrors.zip = "Enter a 5-digit ZIP code.";
+      if (!data.get("consent")) nextErrors.consent = "Please agree to be contacted about this request.";
+    }
+    setErrors(nextErrors);
+    return Object.keys(nextErrors).length === 0;
+  }
+
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const form = event.currentTarget;
+    if (step === 1) {
+      if (validateStep(form, 1)) {
+        setFormError("");
+        setStep(2);
+        requestAnimationFrame(() => {
+          document.getElementById("request-form")?.scrollIntoView({ block: "start" });
+        });
+      } else {
+        setFormError("Please finish this step before continuing.");
+      }
+      return;
+    }
+    const stepOneOk = validateStep(form, 1);
+    if (!stepOneOk) {
+      setStep(1);
+      setFormError("Please finish the job details before sending.");
+      return;
+    }
+    if (!validateStep(form, 2)) {
+      setFormError("Please fix the highlighted fields.");
+      return;
+    }
     setFormError("");
     setPending(true);
-    const form = event.currentTarget;
     const data = new FormData(form);
     data.set("niche", niche.slug);
     if (data.get("consent")) data.set("consent", "yes");
@@ -44,7 +101,7 @@ export function LeadForm({ niche }: { niche: Niche }) {
         setPending(false);
         return;
       }
-      router.push(`/thank-you?niche=${encodeURIComponent(niche.slug)}`);
+      window.location.assign(`/thank-you?niche=${encodeURIComponent(niche.slug)}`);
     } catch {
       setFormError("The request could not be sent. Please try again.");
       setPending(false);
@@ -52,7 +109,7 @@ export function LeadForm({ niche }: { niche: Niche }) {
   }
 
   return (
-    <form className="form card" onSubmit={onSubmit} noValidate>
+    <form className="form card" id="request-form" onSubmit={onSubmit} noValidate>
       <input type="hidden" name="niche" value={niche.slug} />
       <div className="hp" aria-hidden="true">
         <label>
@@ -61,11 +118,21 @@ export function LeadForm({ niche }: { niche: Niche }) {
         </label>
       </div>
 
+      <div className="steps" aria-label="Form progress">
+        <p className="eyebrow">Step {step} of 2</p>
+        <div className="step-track" aria-hidden="true">
+          <span className={step >= 1 ? "on" : ""} />
+          <span className={step >= 2 ? "on" : ""} />
+        </div>
+        <p className="hint">{step === 1 ? "Tell us about the job." : "How should a partner reach you?"}</p>
+      </div>
+
       {fields.map((field) => {
         const error = errors[field.name];
+        const hidden = stepFor(field) !== step;
         if (field.type === "checkboxes") {
           return (
-            <fieldset className="field" key={field.name}>
+            <fieldset className="field" key={field.name} hidden={hidden}>
               <legend>{field.label}</legend>
               <div className="choices">
                 {field.options?.map((option) => (
@@ -82,12 +149,12 @@ export function LeadForm({ niche }: { niche: Niche }) {
 
         if (field.type === "radio") {
           return (
-            <fieldset className="field" key={field.name}>
+            <fieldset className="field" key={field.name} hidden={hidden}>
               <legend>{field.label}</legend>
               <div className="choices">
                 {field.options?.map((option) => (
                   <label className="choice" key={option.value}>
-                    <input type="radio" name={field.name} value={option.value} required={field.required} />
+                    <input type="radio" name={field.name} value={option.value} />
                     {option.label}
                   </label>
                 ))}
@@ -99,15 +166,13 @@ export function LeadForm({ niche }: { niche: Niche }) {
 
         if (field.type === "select") {
           return (
-            <label className="field" key={field.name}>
+            <label className="field" key={field.name} hidden={hidden}>
               <span className="label">
                 {field.label}
                 {field.required ? "" : " (optional)"}
               </span>
-              <select name={field.name} defaultValue="" required={field.required}>
-                <option value="" disabled={field.required}>
-                  {field.required ? "Choose one" : "No preference"}
-                </option>
+              <select name={field.name} defaultValue="">
+                <option value="">{field.required ? "Choose one" : "No preference"}</option>
                 {field.options?.map((option) => (
                   <option key={option.value} value={option.value}>
                     {option.label}
@@ -122,7 +187,7 @@ export function LeadForm({ niche }: { niche: Niche }) {
 
         if (field.type === "file") {
           return (
-            <label className="field" key={field.name}>
+            <label className="field" key={field.name} hidden={hidden}>
               <span className="label">{field.label} (optional)</span>
               <input name={field.name} type="file" accept="image/jpeg,image/png,image/webp" />
               {field.hint ? <p className="hint">{field.hint}</p> : null}
@@ -132,7 +197,7 @@ export function LeadForm({ niche }: { niche: Niche }) {
         }
 
         return (
-          <label className="field" key={field.name}>
+          <label className="field" key={field.name} hidden={hidden}>
             <span className="label">
               {field.label}
               {field.required ? "" : " (optional)"}
@@ -155,7 +220,6 @@ export function LeadForm({ niche }: { niche: Niche }) {
                           : "on"
               }
               maxLength={field.maxLength}
-              required={field.required}
               onBlur={field.type === "zip" ? (event) => checkZip(event.currentTarget.value) : undefined}
               onChange={field.type === "zip" ? (event) => checkZip(event.currentTarget.value) : undefined}
             />
@@ -166,20 +230,30 @@ export function LeadForm({ niche }: { niche: Niche }) {
         );
       })}
 
-      <label className="consent">
-        <input type="checkbox" name="consent" value="yes" required />
-        <span>
-          I agree to be contacted by phone, text, or email by RVA Quote Desk and its partner companies about my
-          request. Message and data rates may apply. Consent is not a condition of purchase. See the{" "}
-          <Link href="/privacy">Privacy Policy</Link> and <Link href="/terms">Terms</Link>.
-        </span>
-      </label>
-      {errors.consent ? <p className="error">{errors.consent}</p> : null}
+      <div hidden={step !== 2}>
+        <label className="consent">
+          <input type="checkbox" name="consent" value="yes" />
+          <span>
+            I agree to be contacted by phone, text, or email by RVA Quote Desk and its partner companies about my
+            request. Message and data rates may apply. Consent is not a condition of purchase. See the{" "}
+            <Link href="/privacy">Privacy Policy</Link> and <Link href="/terms">Terms</Link>.
+          </span>
+        </label>
+        {errors.consent ? <p className="error">{errors.consent}</p> : null}
+      </div>
+
       {formError ? <p className="error">{formError}</p> : null}
 
-      <button className="button" type="submit" disabled={pending}>
-        {pending ? "Sending…" : niche.cta}
-      </button>
+      <div className="form-actions">
+        {step === 2 ? (
+          <button className="button secondary" type="button" onClick={() => setStep(1)}>
+            Back
+          </button>
+        ) : null}
+        <button className="button" type="submit" disabled={pending}>
+          {step === 1 ? "Continue" : pending ? "Sending…" : niche.cta}
+        </button>
+      </div>
       <p className="hint">
         RVA Quote Desk shares this request with partner companies. We do not perform the work ourselves.
       </p>

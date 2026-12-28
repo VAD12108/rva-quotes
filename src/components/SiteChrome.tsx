@@ -34,8 +34,19 @@ export function SiteFooter() {
         <p>
           <Link href="/privacy">Privacy Policy</Link>
           <Link href="/terms">Terms</Link>
+          <Link href="/credits">Photo credits</Link>
         </p>
       </div>
     </footer>
+  );
+}
+
+export function StickyCta({ href, label }: { href: string; label: string }) {
+  return (
+    <div className="sticky-cta">
+      <a className="button" href={href}>
+        {label}
+      </a>
+    </div>
   );
 }

@@ -35,6 +35,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <meta name="twitter:card" content="summary_large_image" />
       </head>
       <body className={`${serif.variable} ${sans.variable}`}>
+        <a className="skip" href="#content">
+          Skip to content
+        </a>
         <SiteHeader />
         {children}
         <SiteFooter />
