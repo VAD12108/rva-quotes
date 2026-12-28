@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { brand, homeConsentText, insuranceConsentText } from "@/lib/brand";
 import { niches } from "@/lib/niches";
 import { isRichmondAreaZip } from "@/lib/zips";
 
@@ -92,8 +93,7 @@ export function QuickQuote() {
         <span className={step === 2 ? "on" : ""} />
       </div>
       <p className="hint">
-        Step {step} of 2. {step === 1 ? "Choose the need and ZIP." : "Add how a partner can reach you."} This
-        site does not set a price.
+        Step {step} of 2. {step === 1 ? "Choose the need and ZIP." : "Add how we can reach you."}
       </p>
       <input type="hidden" name="source" value="quick-quote" />
       <div className="hp" aria-hidden="true">
@@ -149,9 +149,7 @@ export function QuickQuote() {
         <label className="consent">
           <input type="checkbox" name="consent" value="yes" />
           <span>
-            {insurance || need === "prep-check"
-              ? "I agree to be contacted by phone, text, or email by RVA Cover Prep and its partner companies, including partner insurance agents and companies, about my request."
-              : "I agree to be contacted by phone, text, or email by RVA Cover Prep and its partner companies about my request."}{" "}
+            {insurance || need === "prep-check" ? insuranceConsentText() : homeConsentText()}{" "}
             Message and data rates may apply. Consent is not a condition of purchase. See the{" "}
             <Link href="/privacy">Privacy Policy</Link> and <Link href="/terms">Terms</Link>.
           </span>
@@ -170,6 +168,7 @@ export function QuickQuote() {
           {step === 1 ? "Continue" : pending ? "Sending…" : "Get My Quote"}
         </button>
       </div>
+      <p className="hint">{brand.licenseLine}</p>
     </form>
   );
 }

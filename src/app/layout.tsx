@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     template: "%s · RVA Cover Prep",
   },
   description:
-    "A free Richmond referral service for insurance readiness and home or insurance quote requests. Not an insurance company or agent.",
+    "Licensed local agent. Home fixes and insurance quotes in one place. Multiple carriers. No carrier loyalty.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

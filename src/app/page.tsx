@@ -2,6 +2,7 @@ import Link from "next/link";
 import { OptionIcon } from "@/components/OptionIcon";
 import { Photo } from "@/components/Photo";
 import { QuickQuote } from "@/components/QuickQuote";
+import { brand } from "@/lib/brand";
 import { homeNiches, insuranceNiches } from "@/lib/niches";
 
 export default function HomePage() {
@@ -15,7 +16,8 @@ export default function HomePage() {
           <div className="hero-copy">
             <p className="eyebrow">Richmond homeowners</p>
             <h1>Get the house ready before the policy is reviewed.</h1>
-            <p className="lede">A free local referral service. We do not sell insurance.</p>
+            <p className="lede">{brand.heroSubline}</p>
+            <p className="lede">{brand.carrierLine}</p>
           </div>
           <QuickQuote />
           <p className="hero-actions">
@@ -37,7 +39,7 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
-          <h2>Insurance requests</h2>
+          <h2>Insurance quotes</h2>
           <div className="option-grid">
             {insuranceNiches.map((niche) => (
               <Link className="option" key={niche.slug} href={`/${niche.slug}`}>
@@ -54,9 +56,11 @@ export default function HomePage() {
           <details className="more">
             <summary>What this site does</summary>
             <p>
-              RVA Cover Prep collects a request and may share it with partner contractors or partner insurance
-              agents and companies. Read the <Link href="/prep">prep guide</Link> for what insurers often
-              inspect, Virginia renewal notices, and a homeowner checklist.
+              A licensed local agent helps Richmond homeowners get the house ready and quotes home, auto, home
+              and auto, landlord, condo, and renters coverage through the brokerage. {brand.carrierLine}{" "}
+              Home-service requests may be shared with partner contractors. Read the{" "}
+              <Link href="/prep">prep guide</Link> for what insurers often inspect, Virginia renewal notices,
+              and a homeowner checklist.
             </p>
           </details>
         </div>

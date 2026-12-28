@@ -18,13 +18,16 @@ export default async function ThankYouPage({
         <p className="eyebrow">Request received</p>
         <h1>Thank you. Your request is in.</h1>
         <p>
-          {niche ? `We saved your ${niche.name.toLowerCase()} request.` : "We saved your request."} A partner
-          may contact you by phone, text, or email using the details you provided.
+          {niche ? `We saved your ${niche.name.toLowerCase()} request.` : "We saved your request."}{" "}
+          {niche?.category === "home"
+            ? "A partner contractor may contact you by phone, text, or email using the details you provided."
+            : "The licensed agent and brokerage may contact you by phone, text, or email using the details you provided."}
         </p>
         <p className="muted">
-          RVA Cover Prep does not perform the work, quote insurance, or guarantee that a company will call, or
-          that an insurer will accept or renew a policy. If anyone is in danger, contact local emergency
-          services.
+          {niche?.category === "home"
+            ? "Home-service requests may be shared with partner contractors. This site does not perform the work."
+            : "Quotes and coverage are subject to underwriting and carrier approval. A carrier is not guaranteed to accept or renew a policy."}{" "}
+          If anyone is in danger, contact local emergency services.
         </p>
         {quick && niche && niche.slug !== "prep-check" ? (
           <p>

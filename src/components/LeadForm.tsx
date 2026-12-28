@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { brand, homeConsentText, insuranceConsentText } from "@/lib/brand";
 import type { Niche, NicheField } from "@/lib/niches";
 import { isRichmondAreaZip } from "@/lib/zips";
 
@@ -134,7 +135,13 @@ export function LeadForm({ niche }: { niche: Niche }) {
           <span className={step >= 1 ? "on" : ""} />
           <span className={step >= 2 ? "on" : ""} />
         </div>
-        <p className="hint">{step === 1 ? "Tell us about the job." : "How should a partner reach you?"}</p>
+        <p className="hint">
+          {step === 1
+            ? niche.category === "insurance"
+              ? "Tell us about the coverage."
+              : "Tell us about the job."
+            : "How should we reach you?"}
+        </p>
       </div>
 
       {fields.map((field) => {
@@ -245,8 +252,8 @@ export function LeadForm({ niche }: { niche: Niche }) {
           <input type="checkbox" name="consent" value="yes" />
           <span>
             {niche.category === "insurance" || niche.category === "prep"
-              ? "I agree to be contacted by phone, text, or email by RVA Cover Prep and its partner companies, including partner insurance agents and companies, about my request."
-              : "I agree to be contacted by phone, text, or email by RVA Cover Prep and its partner companies about my request."}{" "}
+              ? insuranceConsentText()
+              : homeConsentText()}{" "}
             Message and data rates may apply. Consent is not a condition of purchase. See the{" "}
             <Link href="/privacy">Privacy Policy</Link> and <Link href="/terms">Terms</Link>.
           </span>
@@ -268,8 +275,8 @@ export function LeadForm({ niche }: { niche: Niche }) {
       </div>
       <p className="hint">
         {niche.category === "insurance" || niche.category === "prep"
-          ? "RVA Cover Prep shares this request with partner companies, including partner insurance agents and companies when the request is about coverage. We do not quote insurance or give insurance advice."
-          : "RVA Cover Prep shares this request with partner companies. We do not perform the work ourselves."}
+          ? `${brand.licenseLine}. Quotes and coverage are subject to underwriting and carrier approval. A carrier is not guaranteed to accept or renew a policy.`
+          : "RVA Cover Prep shares this request with partner contractors. We do not perform the work ourselves."}
       </p>
     </form>
   );

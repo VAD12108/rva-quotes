@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import { LeadForm } from "@/components/LeadForm";
 import { Photo } from "@/components/Photo";
-import { StickyCta } from "@/components/SiteChrome";
+import { StickyCta } from "@/components/StickyCta";
+import { brand } from "@/lib/brand";
 import { getNiche, niches } from "@/lib/niches";
 import { nichePhoto, photos } from "@/lib/photos";
 
@@ -61,12 +62,17 @@ export default async function NichePage({ params }: { params: Promise<{ slug: st
             </ul>
             <p className="muted">{niche.localNote}</p>
             {niche.category === "insurance" || niche.category === "prep" ? (
+              <div className="quote-notes">
+                <p>{brand.licenseLine}</p>
+                <p>{brand.carrierLine}</p>
+                <p>{brand.coverageLimit}</p>
+              </div>
+            ) : (
               <p className="muted">
-                RVA Cover Prep is a free referral service. We are not an insurance company or agent, we do not
-                give quotes or insurance advice, and we cannot guarantee that any insurer will accept or renew a
-                policy. Partner insurance agents and companies are licensed providers.
+                Home-service requests may be shared with partner contractors. This site does not perform the
+                work.
               </p>
-            ) : null}
+            )}
           </div>
           <div id="request">
             <LeadForm niche={niche} />

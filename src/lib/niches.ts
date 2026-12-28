@@ -630,10 +630,10 @@ export const niches: Niche[] = [
     tone: "standard",
     eyebrow: "Insurance prep",
     headline: "Not sure what the house needs?",
-    subhead: "Start with the readiness check, or send a short request and a partner can follow up.",
+    subhead: "Start with the readiness check, or send a short request and the agent can follow up.",
     cta: "Send a prep request",
     summary: "A short request when the homeowner is not sure which service or policy to ask about.",
-    points: ["Tell us how to reach you.", "A partner may follow up.", "You can add details later."],
+    points: ["Tell us how to reach you.", "The agent may follow up.", "You can add details later."],
     localNote: "Requests are meant for Richmond City, Henrico, Chesterfield, and Hanover.",
     fields: [
       { name: "zip", label: "ZIP code", type: "zip", required: true },
@@ -644,7 +644,7 @@ export const niches: Niche[] = [
     faq: [
       {
         q: "What if I am not sure what I need?",
-        a: "Send the short request or take the readiness check. Neither one is an insurance quote.",
+        a: "Send the short request or take the readiness check. A quote, if you want one, comes after the agent reviews the details.",
       },
     ],
   },

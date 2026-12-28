@@ -7,9 +7,9 @@ export default function PrepPage() {
         <p className="eyebrow">Richmond homeowners</p>
         <h1>Insurance prep guide</h1>
         <p>
-          This page is general information, not insurance advice. RVA Cover Prep is a free referral service. We
-          are not an insurance company or agent, we do not give quotes, and we cannot guarantee that any insurer
-          will accept, renew, or fairly price a policy.
+          This page is general information about getting a house ready for a policy review. A licensed local
+          agent can quote coverage through the brokerage. Quotes and coverage are subject to underwriting and
+          carrier approval. A carrier is not guaranteed to accept, renew, or set a particular price.
         </p>
 
         <h2>What insurers often look at</h2>
@@ -110,14 +110,17 @@ export default function PrepPage() {
         </details>
         <details className="more">
           <summary>Does this site quote insurance?</summary>
-          <p>No. A partner agent or company may contact you after you send a request.</p>
+          <p>
+            Yes. A licensed local agent can quote home, auto, home and auto, landlord, condo, and renters
+            coverage through the brokerage. Multiple carriers. No carrier loyalty. We shop it for you. A quote
+            depends on underwriting and carrier approval.
+          </p>
         </details>
         <details className="more">
-          <summary>Are partner companies licensed?</summary>
+          <summary>Who does the home repairs?</summary>
           <p>
-            Requests are shared with independent partner contractors and, for insurance requests, partner
-            insurance agents and companies. Those partners are expected to hold the licenses their work
-            requires. This site does not publish license numbers and is not itself an insurance agency.
+            Home-service requests may be shared with partner contractors. Those contractors are expected to hold
+            the licenses their work requires. This site does not perform the repairs.
           </p>
         </details>
       </div>

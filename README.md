@@ -1,8 +1,8 @@
 # RVA Cover Prep
 
-Free referral site for Richmond City, Henrico, Chesterfield, and Hanover. Visitors can send a short Quick Quote, a home-service request, or an insurance request. Leads are stored for the owner and may be shared with partner contractors or partner insurance agents and companies.
+Licensed local property and casualty site for Richmond City, Henrico, Chesterfield, and Hanover. Visitors can send a short Quick Quote, a home-service request, or an insurance quote request. Insurance quotes are handled by the licensed agent through the brokerage. Home-service requests may be shared with partner contractors.
 
-This site is not a contractor, an insurance company, or an insurance agent. It does not give quotes or insurance advice, and it cannot guarantee that an insurer will accept or renew a policy.
+Quotes and coverage are subject to underwriting and carrier approval. A carrier is not guaranteed to accept or renew a policy. The footer shows “Licensed P&C agent, License #1475894.” The site does not publish an agent name, NPN, or brokerage name.
 
 ## Run locally
 

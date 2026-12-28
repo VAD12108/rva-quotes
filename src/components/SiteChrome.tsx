@@ -25,6 +25,7 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="wrap">
+        <p>{brand.licenseLine}</p>
         <p>{brand.shortDisclaimer}</p>
         <p>
           <Link href="/privacy">Privacy Policy</Link>
@@ -34,15 +35,5 @@ export function SiteFooter() {
         </p>
       </div>
     </footer>
-  );
-}
-
-export function StickyCta({ href, label }: { href: string; label: string }) {
-  return (
-    <div className="sticky-cta">
-      <a className="button" href={href}>
-        {label}
-      </a>
-    </div>
   );
 }
