@@ -411,6 +411,8 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
 
 .legal { padding: 32px 0 48px; }
 .legal p, .legal li { max-width: 46rem; }
+.legal p { margin: 0 0 12px; }
+.legal h2 { margin-top: 28px; }
 
 .credit-list {
   list-style: none;

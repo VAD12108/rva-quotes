@@ -126,7 +126,7 @@ export function ReadinessCheck() {
 
     const band =
       score >= 80 ? "Few issues reported" : score >= 55 ? "Some items to address" : "Several items to address";
-    return { score, band, fixes };
+    return { band, fixes };
   }, [answers]);
 
   const complete = questions.every((question) => answers[question.key]);
@@ -158,11 +158,9 @@ export function ReadinessCheck() {
       {show ? (
         <div className="result">
           <p className="eyebrow">Checklist summary</p>
-          <h2>
-            {result.score} · {result.band}
-          </h2>
+          <h2>{result.band}</h2>
           <p>
-            This score only summarizes the answers above. It is not an inspection, an insurance quote, or a
+            This summary only restates the answers above. It is not an inspection, an insurance quote, or a
             prediction that an insurer will accept or renew a policy.
           </p>
           <ul>

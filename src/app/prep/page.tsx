@@ -32,7 +32,10 @@ export default function PrepPage() {
           <a href="https://www.iii.org/article/how-your-roof-influences-your-home-and-business-insurance">
             Insurance Information Institute, How Your Roof Influences Your Home and Business Insurance
           </a>
-          . Source:{" "}
+          .
+        </p>
+        <p>
+          Source:{" "}
           <a href="https://www.insurance.com/home-and-renters-insurance/homeowners-insurance-inspection/">
             Insurance.com, Homeowners insurance inspection: What do they check?
           </a>
@@ -74,11 +77,14 @@ export default function PrepPage() {
           when mold is the direct cause of loss.
         </p>
         <p>
-          Sources:{" "}
+          Source:{" "}
           <a href="https://law.lis.virginia.gov/vacode/title38.2/chapter22/section38.2-2114/">
             Code of Virginia § 38.2-2114
           </a>
-          .{" "}
+          .
+        </p>
+        <p>
+          Source:{" "}
           <a href="https://www.scc.virginia.gov/consumers/insurance/property-casualty-consumer/virginia-homeowners-insurance-guide/">
             Virginia SCC, Virginia Homeowners Insurance Guide
           </a>
