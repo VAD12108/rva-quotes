@@ -11,6 +11,7 @@ type Answers = {
   moisture: string;
   gutters: string;
   foundation: string;
+  hvac: string;
 };
 
 const questions: { key: keyof Answers; label: string; options: { value: string; label: string }[] }[] = [
@@ -77,6 +78,15 @@ const questions: { key: keyof Answers; label: string; options: { value: string; 
       { value: "yes", label: "Yes" },
     ],
   },
+  {
+    key: "hvac",
+    label: "Heating or cooling trouble?",
+    options: [
+      { value: "none", label: "No current trouble" },
+      { value: "repair", label: "Needs repair or a tune-up" },
+      { value: "out", label: "No heat or no AC now" },
+    ],
+  },
 ];
 
 const empty: Answers = {
@@ -87,6 +97,7 @@ const empty: Answers = {
   moisture: "",
   gutters: "",
   foundation: "",
+  hvac: "",
 };
 
 export function ReadinessCheck() {
@@ -110,6 +121,8 @@ export function ReadinessCheck() {
     if (answers.gutters === "clogged") score -= 8;
     if (answers.gutters === "none") score -= 3;
     if (answers.foundation === "yes") score -= 12;
+    if (answers.hvac === "repair") score -= 8;
+    if (answers.hvac === "out") score -= 16;
     score = Math.max(0, score);
 
     if (answers.roofAge !== "under-10" || answers.roofCondition !== "sound") {
@@ -121,8 +134,9 @@ export function ReadinessCheck() {
     if (answers.moisture !== "dry" || answers.foundation === "yes") {
       fixes.push({ href: "/foundation", label: "Foundation or crawl space" });
     }
+    if (answers.hvac !== "none") fixes.push({ href: "/hvac", label: "HVAC" });
     if (answers.gutters !== "clear") fixes.push({ href: "/gutters", label: "Gutters" });
-    if (fixes.length === 0) fixes.push({ href: "/homeowners", label: "Homeowners insurance request" });
+    if (fixes.length === 0) fixes.push({ href: "/home-cleaning", label: "Home cleaning" });
 
     const band =
       score >= 80 ? "Few issues reported" : score >= 55 ? "Some items to address" : "Several items to address";
@@ -160,8 +174,8 @@ export function ReadinessCheck() {
           <p className="eyebrow">Checklist summary</p>
           <h2>{result.band}</h2>
           <p>
-            This summary only restates the answers above. It is not an inspection, an insurance quote, or a
-            prediction that an insurer will accept or renew a policy.
+            This summary only restates the answers above. It is not an inspection or a quote. An old roof or
+            past water damage can matter to insurers, but this check does not sell insurance.
           </p>
           <ul>
             {result.fixes.map((fix) => (
@@ -170,9 +184,6 @@ export function ReadinessCheck() {
               </li>
             ))}
           </ul>
-          <p>
-            <Link href="/homeowners">Request a homeowners follow-up</Link>
-          </p>
         </div>
       ) : null}
     </div>

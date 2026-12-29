@@ -1,4 +1,3 @@
-import { insuranceNiches as insuranceNicheList } from "./insurance-niches";
 import type { FieldOption, Niche, NicheField } from "./niche-types";
 
 export type { FieldOption, Niche, NicheFaq, NicheField } from "./niche-types";
@@ -41,13 +40,13 @@ export const niches: Niche[] = [
     icon: "water",
     category: "home",
     tone: "urgent",
-    eyebrow: "Insurance readiness",
+    eyebrow: "Water and mold",
     headline: "Past leaks, standing water, or mold?",
     subhead:
-      "Water damage and mold are common items an insurer may ask about. Tell us what happened. Partner companies can follow up. This site does not send a crew or decide coverage.",
+      "Tell us what happened. Partner restoration companies can follow up. This site does not send a crew.",
     cta: "Request water or mold help",
     summary:
-      "Document and address leaks, backups, storm water, and mold before a policy review.",
+      "Leaks, backups, storm water, and mold that need a restoration follow-up.",
     points: [
       "Say whether water is still standing and which rooms are affected.",
       "Note if the problem is an emergency so a partner can judge how soon to call.",
@@ -176,17 +175,17 @@ export const niches: Niche[] = [
     icon: "roof",
     category: "home",
     tone: "standard",
-    eyebrow: "Insurance readiness",
-    headline: "Roof age or condition holding up a policy?",
+    eyebrow: "Roofing",
+    headline: "Need a roof repair or replacement?",
     subhead:
-      "Insurers often look at roof age and visible wear. Describe the roof and the work you need. Partner roofing companies can follow up. This site does not inspect the roof or promise a renewal.",
+      "Describe the roof and the work you need. Partner roofing companies can follow up. This site does not inspect the roof.",
     cta: "Request a roofing quote",
     summary:
-      "Repair, replacement, leaks, and inspections when roof age or condition may affect coverage.",
+      "Repair, replacement, leaks, and inspections for Richmond-area roofs.",
     points: [
       "Tell us the roof type if you know it, or choose not sure.",
       "Say how soon you need the work, from an active leak to research only.",
-      "Insurance details help a partner know what to ask on the first call.",
+      "Roof age and visible wear help a partner know what to ask on the first call.",
     ],
     localNote:
       "Older roofs in the Fan, Museum District, and Church Hill, and newer roofs in Short Pump, Midlothian, and Glen Allen, fail in different ways. Wind, missing shingles, and ice or debris after a storm are common reasons people ask for an inspection.",
@@ -289,13 +288,13 @@ export const niches: Niche[] = [
     icon: "foundation",
     category: "home",
     tone: "standard",
-    eyebrow: "Insurance readiness",
+    eyebrow: "Foundation and crawl space",
     headline: "Cracks, settling, or a damp crawl space?",
     subhead:
-      "Foundation movement and crawl-space moisture can come up in a property review. Describe what you see. Partner companies can follow up. This site does not inspect the house.",
+      "Describe what you see. Partner companies can follow up on foundation or crawl-space work. This site does not inspect the house.",
     cta: "Request a foundation quote",
     summary:
-      "Cracks, settling, and wet or musty crawl spaces that may matter before a policy review.",
+      "Cracks, settling, and wet or musty crawl spaces in Richmond-area homes.",
     points: [
       "Note the foundation type if you know it: crawl space, basement, or slab.",
       "Mention standing water or mold so a partner knows moisture may be involved.",
@@ -395,6 +394,94 @@ export const niches: Niche[] = [
     ],
   },
   {
+    slug: "hvac",
+    name: "HVAC repair and replacement",
+    navLabel: "HVAC",
+    shortLabel: "HVAC",
+    icon: "hvac",
+    category: "home",
+    tone: "urgent",
+    eyebrow: "HVAC",
+    headline: "No heat, no AC, or a system that needs replacing?",
+    subhead:
+      "Tell us what the heating or cooling system needs. Partner HVAC contractors can follow up on repair, heat pumps, replacement, maintenance, or ductwork. This site does not send a technician.",
+    cta: "Request HVAC help",
+    summary: "Repair, heat pumps, replacement, tune-ups, and ductwork for Richmond-area homes.",
+    points: [
+      "Say whether you have no heat, no AC, or another service need.",
+      "Note the system type if you know it, including a heat pump.",
+      "Mark the request as an emergency if the house has no heat or no cooling.",
+    ],
+    localNote:
+      "Richmond summers and winter cold snaps both drive HVAC calls. Heat pumps are common on houses across the city, Henrico, Chesterfield, and Hanover. If you smell gas, leave the house and call the gas utility or 911 before you submit a form.",
+    fields: [
+      {
+        name: "service_needed",
+        label: "What do you need?",
+        type: "select",
+        required: true,
+        options: [
+          { value: "no-heat", label: "No heat" },
+          { value: "no-ac", label: "No AC" },
+          { value: "repair", label: "Repair" },
+          { value: "full-replacement", label: "Full system replacement" },
+          { value: "heat-pump", label: "Heat pump" },
+          { value: "maintenance", label: "Maintenance / tune-up" },
+          { value: "ductwork", label: "Ductwork" },
+        ],
+      },
+      {
+        name: "system_type",
+        label: "System type",
+        type: "select",
+        required: true,
+        options: [
+          { value: "heat-pump", label: "Heat pump" },
+          { value: "gas-furnace-ac", label: "Gas furnace + AC" },
+          { value: "electric", label: "Electric" },
+          { value: "boiler", label: "Boiler" },
+          { value: "not-sure", label: "Not sure" },
+        ],
+      },
+      {
+        name: "system_age",
+        label: "System age",
+        type: "select",
+        required: true,
+        options: [
+          { value: "under-5", label: "Under 5 years" },
+          { value: "5-10", label: "5 to 10 years" },
+          { value: "11-15", label: "11 to 15 years" },
+          { value: "16-20", label: "16 to 20 years" },
+          { value: "over-20", label: "Over 20 years" },
+          { value: "not-sure", label: "Not sure" },
+        ],
+      },
+      { name: "emergency", label: "Is this an emergency?", type: "radio", required: true, options: yesNo },
+      { name: "property_type", label: "Property type", type: "select", required: true, options: propertyTypes },
+      { name: "owner", label: "Are you the owner?", type: "radio", required: true, options: yesNo },
+      ...contactFields,
+    ],
+    faq: [
+      {
+        q: "Will this page give me a price?",
+        a: "No. A partner HVAC contractor sets any price after understanding the system and the work. This form only sends the request.",
+      },
+      {
+        q: "Can I ask about a heat pump?",
+        a: "Yes. Choose heat pump as the service, or choose heat pump as the system type if that is what the house has.",
+      },
+      {
+        q: "What if the house has no heat or no AC?",
+        a: "Choose no heat or no AC, and say whether it is an emergency. This form is a request for a follow-up, not emergency dispatch. If you smell gas, leave and call the gas utility or 911.",
+      },
+      {
+        q: "Which areas do you cover?",
+        a: "Richmond City, Henrico, Chesterfield, and Hanover. A ZIP outside those areas can still be submitted and will be flagged for review.",
+      },
+    ],
+  },
+  {
     slug: "gutters",
     name: "Gutter cleaning",
     navLabel: "Gutters",
@@ -402,10 +489,10 @@ export const niches: Niche[] = [
     icon: "gutters",
     category: "home",
     tone: "standard",
-    eyebrow: "Insurance readiness",
+    eyebrow: "Gutters",
     headline: "Clogged gutters or debris on the roof edge?",
     subhead:
-      "Blocked gutters and roof debris are maintenance items an inspector may note. Tell us what the gutters need. Partner companies can follow up.",
+      "Tell us what the gutters need. Partner companies can follow up on cleaning, guards, repair, or replacement.",
     cta: "Request gutter help",
     summary:
       "Cleaning, guards, repair, and replacement so water can leave the roof and foundation.",
@@ -514,13 +601,13 @@ export const niches: Niche[] = [
     icon: "cleaning",
     category: "home",
     tone: "standard",
-    eyebrow: "Insurance readiness",
+    eyebrow: "Home cleaning",
     headline: "Need the house cleaned before a visit or move?",
     subhead:
-      "A clean, accessible house makes it easier to see moisture, damage, and deferred maintenance. Describe the cleaning you want. Partner companies can follow up.",
+      "Describe the cleaning you want. Partner companies can follow up. This site does not send a cleaning crew.",
     cta: "Request a cleaning quote",
     summary:
-      "Standard, deep, move-out, and post-work cleaning before an inspection or renewal.",
+      "Standard, deep, move-out, and post-work cleaning for Richmond-area homes.",
     points: [
       "Choose the service type and how often you want it.",
       "Bedrooms, bathrooms, and pets help a partner size the visit.",
@@ -619,21 +706,20 @@ export const niches: Niche[] = [
       },
     ],
   },
-  ...insuranceNicheList,
   {
     slug: "prep-check",
-    name: "Insurance prep check",
-    navLabel: "Prep check",
+    name: "Not sure",
+    navLabel: "Not sure",
     shortLabel: "Not sure",
     icon: "home",
     category: "prep",
     tone: "standard",
-    eyebrow: "Insurance prep",
+    eyebrow: "Home request",
     headline: "Not sure what the house needs?",
-    subhead: "Start with the readiness check, or send a short request and the agent can follow up.",
-    cta: "Send a prep request",
-    summary: "A short request when the homeowner is not sure which service or policy to ask about.",
-    points: ["Tell us how to reach you.", "The agent may follow up.", "You can add details later."],
+    subhead: "Start with the Home Readiness Check, or send a short request and a partner contractor can follow up.",
+    cta: "Send a home request",
+    summary: "A short request when the homeowner is not sure which home service to ask about.",
+    points: ["Tell us how to reach you.", "A partner contractor may follow up.", "You can add details later."],
     localNote: "Requests are meant for Richmond City, Henrico, Chesterfield, and Hanover.",
     fields: [
       { name: "zip", label: "ZIP code", type: "zip", required: true },
@@ -644,7 +730,7 @@ export const niches: Niche[] = [
     faq: [
       {
         q: "What if I am not sure what I need?",
-        a: "Send the short request or take the readiness check. A quote, if you want one, comes after the agent reviews the details.",
+        a: "Send the short request or take the Home Readiness Check. A partner contractor may follow up. This site does not perform the work.",
       },
     ],
   },
@@ -655,7 +741,10 @@ export function getNiche(slug: string): Niche | undefined {
 }
 
 export const homeNiches = niches.filter((niche) => niche.category === "home");
-export const insuranceNiches = niches.filter((niche) => niche.category === "insurance");
+export const featuredNiches = homeNiches.filter((niche) =>
+  ["water-damage", "roofing", "foundation", "hvac"].includes(niche.slug),
+);
+export const moreNiches = homeNiches.filter((niche) => ["gutters", "home-cleaning"].includes(niche.slug));
 
 export const LEAD_STATUSES = ["new", "sold", "contacted", "rejected"] as const;
 export type LeadStatus = (typeof LEAD_STATUSES)[number];

@@ -10,6 +10,7 @@ const paths: Record<string, string> = {
   landlord: "M5 20 V8 H12 V20 M12 12 H19 V20 M8 11 H9 M8 15 H9",
   condo: "M6 20 V5 H18 V20 M9 8 H11 M13 8 H15 M9 12 H11 M13 12 H15 M9 16 H11 M13 16 H15",
   renters: "M7 20 V10 L12 6 L17 10 V20 M10 20 V15 H14 V20",
+  hvac: "M12 4 V20 M4 12 H20 M7 7 L17 17 M17 7 L7 17",
 };
 
 export function OptionIcon({ name }: { name: string }) {

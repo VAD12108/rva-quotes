@@ -11,25 +11,17 @@ export default function TermsPage() {
     <main className="legal" id="content">
       <div className="wrap">
         <h1>Terms</h1>
-        <p>Last updated: December 28, 2026</p>
+        <p>Last updated: December 29, 2026</p>
         <p>
           These terms cover your use of the Richmond Quotes website. By submitting a request, you agree to them.
         </p>
 
         <h2>What this site is</h2>
         <p>
-          Richmond Quotes is operated by a licensed Virginia property and casualty agent working through an
-          insurance brokerage. The agent helps Richmond homeowners get a house ready for a policy review and
-          quotes home, auto, home and auto, landlord, condo, and renters coverage through the brokerage. The
-          agent is independent, works with multiple carriers, and has no loyalty to any single carrier. Home
-          repairs are not performed by this site. Home-service requests may be shared with partner contractors.
-        </p>
-
-        <h2>Quotes and coverage</h2>
-        <p>
-          Submitting a form does not guarantee that a carrier will quote, accept, renew, or bind coverage.
-          Quotes and coverage are subject to underwriting and carrier approval. A carrier decides whether to
-          offer, renew, or price a policy. This site does not promise a discount or a savings amount.
+          Richmond Quotes collects home repair and maintenance requests for Richmond City, Henrico, Chesterfield,
+          and Hanover. Requests may be shared with partner contractors. This site does not perform the work.
+          The site does not sell insurance. An independent insurance agent may contact you about coverage options
+          only if you check that optional box.
         </p>
 
         <h2>Home-service requests</h2>
@@ -37,6 +29,14 @@ export default function TermsPage() {
           A home-service request may be shared with a partner contractor. Submitting that form does not
           guarantee that a contractor will contact you, visit the property, offer a price, or do the work.
           Timing, licensing, price, and workmanship are between you and the contractor you choose.
+        </p>
+
+        <h2>Optional insurance contact</h2>
+        <p>
+          Each form has an optional, unchecked box: Interested in shopping your home &amp; auto insurance? Check
+          to have an independent insurance agent contact you. Checking the box does not guarantee that an agent
+          will contact you, quote coverage, or that a carrier will accept or renew a policy. Leaving the box
+          unchecked means the request is not shared with an insurance agent.
         </p>
 
         <h2>Your information</h2>
@@ -48,12 +48,12 @@ export default function TermsPage() {
 
         <h2>Contact consent</h2>
         <p>
-          The consent box on each form is required to submit a request. On an insurance request, you agree that
-          the licensed P&C agent and brokerage for this site may contact you by phone, text, or email about that request, including at the
+          The consent box on each form is required to submit a request. You agree that Richmond Quotes and its
+          partner contractors may contact you by phone, text, or email about that request, including at the
           number and email you provide, and including with automated technology or prerecorded messages where
-          permitted by law. On a home-service request, you agree that Richmond Quotes and its partner contractors
-          may contact you the same way. Consent is not a condition of purchase. Message and data rates may
-          apply.
+          permitted by law. If you check the optional insurance box, an independent insurance agent may contact
+          you the same way about coverage options. Consent is not a condition of purchase. Message and data
+          rates may apply.
         </p>
 
         <h2>Emergencies</h2>
@@ -70,9 +70,9 @@ export default function TermsPage() {
 
         <h2>Limitation</h2>
         <p>
-          To the extent the law allows, Richmond Quotes is not responsible for a carrier’s underwriting or
-          coverage decision, or for a partner contractor’s acts, omissions, quotes, or work, or for delays in
-          someone contacting you.
+          To the extent the law allows, Richmond Quotes is not responsible for a partner contractor’s acts,
+          omissions, quotes, or work, for an independent insurance agent’s contact or coverage discussion, or
+          for delays in someone contacting you.
         </p>
 
         <h2>Changes</h2>

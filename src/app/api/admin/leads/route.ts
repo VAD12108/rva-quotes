@@ -14,6 +14,7 @@ export async function GET(request: Request) {
     status: url.searchParams.get("status") ?? undefined,
     from: url.searchParams.get("from") ?? undefined,
     to: url.searchParams.get("to") ?? undefined,
+    insurance: url.searchParams.get("insurance") ?? undefined,
   });
   return adminJson({ leads });
 }

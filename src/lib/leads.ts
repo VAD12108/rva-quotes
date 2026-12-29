@@ -74,7 +74,14 @@ export type LeadFilters = {
   status?: string;
   from?: string;
   to?: string;
+  insurance?: string;
 };
+
+export function wantsInsuranceContact(fields: Record<string, string | string[]>): boolean {
+  const value = fields.insurance_agent_contact;
+  const text = Array.isArray(value) ? value[0] : value;
+  return text === "yes";
+}
 
 export async function listLeads(filters: LeadFilters): Promise<LeadRecord[]> {
   const clauses: string[] = [];
@@ -95,6 +102,11 @@ export async function listLeads(filters: LeadFilters): Promise<LeadRecord[]> {
   if (filters.to && /^\d{4}-\d{2}-\d{2}$/.test(filters.to)) {
     params.push(filters.to);
     clauses.push(`created_at < ($${params.length}::date + interval '1 day')`);
+  }
+  if (filters.insurance === "yes") {
+    clauses.push(`coalesce(fields->>'insurance_agent_contact', 'no') = 'yes'`);
+  } else if (filters.insurance === "no") {
+    clauses.push(`coalesce(fields->>'insurance_agent_contact', 'no') <> 'yes'`);
   }
 
   const where = clauses.length ? `where ${clauses.join(" and ")}` : "";

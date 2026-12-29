@@ -121,6 +121,10 @@ export function validateLead(input: LeadInput): { ok: true; lead: ValidLead } | 
 
   if (quickQuote) cleaned.source = "quick-quote";
 
+  const agentContact = asString(input.fields.insurance_agent_contact).trim().toLowerCase();
+  cleaned.insurance_agent_contact =
+    agentContact === "yes" || agentContact === "on" || agentContact === "true" ? "yes" : "no";
+
   if (input.photo) {
     if (!["image/jpeg", "image/png", "image/webp"].includes(input.photo.mime)) {
       errors.photo = "Upload a JPG, PNG, or WebP photo.";

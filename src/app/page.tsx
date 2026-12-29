@@ -4,8 +4,8 @@ import { Photo } from "@/components/Photo";
 import { QuickQuote } from "@/components/QuickQuote";
 import { JsonLd } from "@/components/JsonLd";
 import { brand } from "@/lib/brand";
-import { homeNiches, insuranceNiches } from "@/lib/niches";
-import { agencyJsonLd } from "@/lib/schema";
+import { featuredNiches, moreNiches } from "@/lib/niches";
+import { localBusinessJsonLd } from "@/lib/schema";
 import { seoFor } from "@/lib/seo";
 
 export const metadata = {
@@ -17,7 +17,7 @@ export const metadata = {
 export default function HomePage() {
   return (
     <main id="content">
-      <JsonLd data={agencyJsonLd()} />
+      <JsonLd data={localBusinessJsonLd()} />
       <link rel="preload" as="image" href="/photos/monument-800.webp" type="image/webp" media="(max-width: 800px)" />
       <link rel="preload" as="image" href="/photos/monument-1400.webp" type="image/webp" media="(min-width: 801px)" />
       <section className="hero-photo hero-calm">
@@ -25,14 +25,13 @@ export default function HomePage() {
         <div className="wrap hero-split">
           <div className="hero-copy">
             <p className="eyebrow">Richmond homeowners</p>
-            <h1>Get the house ready before the policy is reviewed.</h1>
+            <h1>Home repair and maintenance quotes for Richmond.</h1>
             <p className="lede">{brand.heroSubline}</p>
-            <p className="lede">{brand.carrierLine}</p>
           </div>
           <QuickQuote />
           <p className="hero-actions">
             <Link className="button secondary light" href="/readiness">
-              Start the Insurance Readiness Check
+              Start the Home Readiness Check
             </Link>
           </p>
         </div>
@@ -40,18 +39,18 @@ export default function HomePage() {
 
       <section className="section" id="quotes">
         <div className="wrap">
-          <h2>Home fixes</h2>
-          <div className="option-grid">
-            {homeNiches.map((niche) => (
+          <h2>Home repair</h2>
+          <div className="option-grid featured">
+            {featuredNiches.map((niche) => (
               <Link className="option" key={niche.slug} href={`/${niche.slug}`}>
                 <OptionIcon name={niche.icon} />
                 <span>{niche.shortLabel}</span>
               </Link>
             ))}
           </div>
-          <h2>Insurance quotes</h2>
-          <div className="option-grid">
-            {insuranceNiches.map((niche) => (
+          <h2>More services</h2>
+          <div className="option-grid more-services">
+            {moreNiches.map((niche) => (
               <Link className="option" key={niche.slug} href={`/${niche.slug}`}>
                 <OptionIcon name={niche.icon} />
                 <span>{niche.shortLabel}</span>
@@ -66,11 +65,12 @@ export default function HomePage() {
           <details className="more">
             <summary>What this site does</summary>
             <p>
-              A licensed local agent helps Richmond homeowners get the house ready and quotes home, auto, home
-              and auto, landlord, condo, and renters coverage through the brokerage. {brand.carrierLine}{" "}
-              Home-service requests may be shared with partner contractors. Read the{" "}
-              <Link href="/prep">prep guide</Link> for what insurers often inspect, Virginia renewal notices,
-              and a homeowner checklist.
+              Richmond Quotes collects home repair and maintenance requests for Richmond City, Henrico,
+              Chesterfield, and Hanover. Water damage and mold, roofing, foundation and crawl space, and HVAC are
+              the main requests. Gutter cleaning and home cleaning are also available. Requests may be shared with
+              partner contractors. This site does not perform the work. Read the <Link href="/prep">home condition
+              guide</Link> for a checklist, including issues such as an old roof or past water damage that can
+              matter to insurers.
             </p>
           </details>
         </div>

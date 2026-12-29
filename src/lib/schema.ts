@@ -1,13 +1,13 @@
 import { brand } from "./brand";
 import { siteUrl } from "./seo";
 
-export function agencyJsonLd() {
+export function localBusinessJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": ["InsuranceAgency", "LocalBusiness"],
+    "@type": "LocalBusiness",
     name: brand.name,
     description:
-      "Licensed local property and casualty agent for Richmond, Virginia homeowners. Home fixes and insurance quotes in one place.",
+      "Home repair and maintenance requests for Richmond, Virginia homeowners. Partner contractors can follow up on water damage, roofing, foundation, HVAC, gutters, and cleaning.",
     url: siteUrl,
     areaServed: [
       { "@type": "City", name: "Richmond", containedInPlace: { "@type": "State", name: "Virginia" } },
@@ -16,11 +16,13 @@ export function agencyJsonLd() {
       { "@type": "AdministrativeArea", name: "Hanover County, Virginia" },
     ],
     knowsAbout: [
-      "Homeowners insurance",
-      "Auto insurance",
-      "Renters insurance",
-      "Landlord insurance",
-      "Condo insurance",
+      "Water damage restoration",
+      "Mold remediation",
+      "Roof repair and replacement",
+      "Foundation and crawl space repair",
+      "HVAC repair and replacement",
+      "Gutter cleaning",
+      "Home cleaning",
     ],
   };
 }

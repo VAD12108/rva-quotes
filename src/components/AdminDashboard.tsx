@@ -27,12 +27,19 @@ function formatValue(value: string | string[] | undefined): string {
   return value ?? "";
 }
 
+function insuranceInterest(fields: Record<string, string | string[]>): boolean {
+  const value = fields.insurance_agent_contact;
+  const text = Array.isArray(value) ? value[0] : value;
+  return text === "yes";
+}
+
 export function AdminDashboard({ viewerLabel }: { viewerLabel: string }) {
   const [leads, setLeads] = useState<Lead[]>([]);
   const [niche, setNiche] = useState("");
   const [status, setStatus] = useState("");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
+  const [insurance, setInsurance] = useState("");
   const [error, setError] = useState("");
   const [openId, setOpenId] = useState<string | null>(null);
 
@@ -42,8 +49,9 @@ export function AdminDashboard({ viewerLabel }: { viewerLabel: string }) {
     if (status) params.set("status", status);
     if (from) params.set("from", from);
     if (to) params.set("to", to);
+    if (insurance) params.set("insurance", insurance);
     return params.toString();
-  }, [niche, status, from, to]);
+  }, [niche, status, from, to, insurance]);
 
   const load = useCallback(async () => {
     setError("");
@@ -132,6 +140,14 @@ export function AdminDashboard({ viewerLabel }: { viewerLabel: string }) {
             <span className="label">To</span>
             <input type="date" value={to} onChange={(event) => setTo(event.target.value)} />
           </label>
+          <label className="field">
+            <span className="label">Insurance interest</span>
+            <select value={insurance} onChange={(event) => setInsurance(event.target.value)}>
+              <option value="">All leads</option>
+              <option value="yes">Asked for an agent</option>
+              <option value="no">Did not ask</option>
+            </select>
+          </label>
           <a className="button" href={`/api/admin/export${query ? `?${query}` : ""}`}>
             Export CSV
           </a>
@@ -148,6 +164,7 @@ export function AdminDashboard({ viewerLabel }: { viewerLabel: string }) {
                 <th>Name</th>
                 <th>Contact</th>
                 <th>ZIP</th>
+                <th>Insurance interest</th>
                 <th>Source</th>
                 <th>Status</th>
                 <th></th>
@@ -170,6 +187,13 @@ export function AdminDashboard({ viewerLabel }: { viewerLabel: string }) {
                   <td>
                     {lead.zip}
                     {lead.out_of_area ? <div className="pill">Out of area</div> : null}
+                  </td>
+                  <td>
+                    {insuranceInterest(lead.fields) ? (
+                      <span className="pill insurance-yes">Asked for an agent</span>
+                    ) : (
+                      <span className="muted">No</span>
+                    )}
                   </td>
                   <td>
                     {lead.utm_source || lead.utm_medium || lead.utm_campaign
@@ -196,11 +220,16 @@ export function AdminDashboard({ viewerLabel }: { viewerLabel: string }) {
                     {openId === lead.id ? (
                       <div className="stack" style={{ marginTop: 10 }}>
                         <div>Consent: {lead.consent ? "yes" : "no"}</div>
-                        {Object.entries(lead.fields).map(([key, value]) => (
-                          <div key={key}>
-                            <strong>{key}:</strong> {formatValue(value)}
-                          </div>
-                        ))}
+                        <div>
+                          Insurance interest: {insuranceInterest(lead.fields) ? "yes, asked for an agent" : "no"}
+                        </div>
+                        {Object.entries(lead.fields)
+                          .filter(([key]) => key !== "insurance_agent_contact")
+                          .map(([key, value]) => (
+                            <div key={key}>
+                              <strong>{key}:</strong> {formatValue(value)}
+                            </div>
+                          ))}
                         {lead.has_photo ? (
                           // Admin-only photo; the route checks the owner session.
                           // eslint-disable-next-line @next/next/no-img-element

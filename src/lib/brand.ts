@@ -1,18 +1,13 @@
 export const brand = {
   name: "Richmond Quotes",
-  licenseLine: "Licensed P&C agent, License #1475894",
-  heroSubline: "Licensed local agent. Home fixes and insurance quotes in one place.",
-  carrierLine: "Multiple carriers. No carrier loyalty. We shop it for you.",
-  coverageLimit:
-    "Quotes and coverage are subject to underwriting and carrier approval. A carrier is not guaranteed to accept or renew a policy.",
+  heroSubline:
+    "Request water and mold, roofing, foundation, or HVAC help for a Richmond-area home. Partner contractors can follow up.",
   shortDisclaimer:
-    "Licensed P&C agent with multiple carrier options. Home-service requests may be shared with partner contractors. Quotes and coverage are subject to underwriting and carrier approval. A carrier is not guaranteed to accept or renew a policy.",
+    "Home-service requests may be shared with partner contractors. If you ask for it, an independent insurance agent may also contact you about coverage options. This site does not perform the work.",
+  insuranceAgentLabel:
+    "Interested in shopping your home & auto insurance? Check to have an independent insurance agent contact you.",
 };
 
-export function insuranceConsentText(): string {
-  return "I agree to be contacted by phone, text, or email by the licensed P&C agent and brokerage for this site about my insurance request.";
-}
-
 export function homeConsentText(): string {
-  return "I agree to be contacted by phone, text, or email by Richmond Quotes and its partner contractors about my request.";
+  return "I agree to be contacted by phone, text, or email by Richmond Quotes and its partner contractors about my request. Requests go to partner contractors. Only if I check the optional insurance box will an independent insurance agent also be asked to contact me about home and auto coverage.";
 }

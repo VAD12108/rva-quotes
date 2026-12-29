@@ -18,7 +18,7 @@ export type Niche = {
   navLabel: string;
   shortLabel: string;
   icon: string;
-  category: "home" | "insurance" | "prep";
+  category: "home" | "prep";
   tone: "urgent" | "standard";
   eyebrow: string;
   headline: string;

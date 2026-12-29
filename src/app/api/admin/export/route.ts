@@ -1,6 +1,6 @@
 import { requireAdmin } from "@/lib/admin-auth";
 import { toCsv } from "@/lib/csv";
-import { listLeads } from "@/lib/leads";
+import { listLeads, wantsInsuranceContact } from "@/lib/leads";
 import { getNiche } from "@/lib/niches";
 
 export const runtime = "nodejs";
@@ -21,6 +21,7 @@ export async function GET(request: Request) {
     status: url.searchParams.get("status") ?? undefined,
     from: url.searchParams.get("from") ?? undefined,
     to: url.searchParams.get("to") ?? undefined,
+    insurance: url.searchParams.get("insurance") ?? undefined,
   });
 
   const fieldNames = new Set<string>();
@@ -31,7 +32,9 @@ export async function GET(request: Request) {
       if (field.type !== "file") fieldNames.add(field.name);
     }
   }
-  const extra = [...fieldNames].filter((name) => !["name", "phone", "email", "zip"].includes(name)).sort();
+  const extra = [...fieldNames]
+    .filter((name) => !["name", "phone", "email", "zip", "insurance_agent_contact"].includes(name))
+    .sort();
   const headers = [
     "id",
     "created_at",
@@ -43,6 +46,7 @@ export async function GET(request: Request) {
     "zip",
     "out_of_area",
     "consent",
+    "insurance_interest",
     "has_photo",
     "utm_source",
     "utm_medium",
@@ -61,6 +65,7 @@ export async function GET(request: Request) {
     lead.zip,
     lead.out_of_area ? "yes" : "no",
     lead.consent ? "yes" : "no",
+    wantsInsuranceContact(lead.fields) ? "yes" : "no",
     lead.has_photo ? "yes" : "no",
     lead.utm_source,
     lead.utm_medium,

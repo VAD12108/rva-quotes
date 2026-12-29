@@ -2,24 +2,29 @@ export const siteUrl = "https://rva-quotes.apps.grok.bot";
 
 export const pageSeo: Record<string, { title: string; description: string }> = {
   "/": {
-    title: "Home Insurance Quotes and Home Repair Richmond VA",
+    title: "Home Repair Quotes Richmond VA",
     description:
-      "Licensed local agent for Richmond, VA homeowners. Get a home insurance quote and request roof, water, foundation, gutter, or cleaning help in one place.",
-  },
-  "/roofing": {
-    title: "Roof Replacement Richmond VA",
-    description:
-      "Request roof repair or roof replacement in Richmond, VA. Share roof age and condition so a partner roofer can follow up before a policy review.",
+      "Request water damage and mold, roofing, foundation, or HVAC quotes in Richmond, VA. Partner contractors can follow up. Gutter and home cleaning requests are also available.",
   },
   "/water-damage": {
     title: "Water Damage Restoration Richmond",
     description:
       "Report water damage, leaks, backups, or mold in Richmond, VA. Partner restoration companies can follow up. This site does not send a crew.",
   },
+  "/roofing": {
+    title: "Roof Replacement Richmond VA",
+    description:
+      "Request roof repair or roof replacement in Richmond, VA. Share roof age and condition so a partner roofer can follow up.",
+  },
   "/foundation": {
     title: "Foundation Repair Richmond VA",
     description:
       "Describe foundation cracks, settling, or a damp crawl space in Richmond, VA. Partner companies can follow up on a foundation or crawl-space request.",
+  },
+  "/hvac": {
+    title: "HVAC Repair and Replacement Richmond VA",
+    description:
+      "Request HVAC repair, heat pump service, or system replacement in Richmond, VA. Partner contractors can follow up on no heat, no AC, maintenance, or ductwork.",
   },
   "/gutters": {
     title: "Gutter Cleaning Richmond VA",
@@ -31,58 +36,28 @@ export const pageSeo: Record<string, { title: string; description: string }> = {
     description:
       "Request standard, deep, move-out, or post-work home cleaning in Richmond, VA before a visit, inspection, or move.",
   },
-  "/homeowners": {
-    title: "Home Insurance Quote Richmond VA",
-    description:
-      "Request a homeowners insurance quote in Richmond, VA from a licensed local P&C agent. Multiple carriers. Quotes depend on underwriting.",
-  },
-  "/auto": {
-    title: "Auto Insurance Quote Richmond VA",
-    description:
-      "Request an auto insurance quote in Richmond, VA. A licensed local agent shops multiple carriers. Coverage depends on underwriting.",
-  },
-  "/home-auto": {
-    title: "Home and Auto Insurance Richmond VA",
-    description:
-      "Request a home and auto insurance quote in Richmond, VA from a licensed local agent who shops multiple carriers.",
-  },
-  "/landlord": {
-    title: "Landlord Insurance Richmond",
-    description:
-      "Request landlord or dwelling-fire insurance in Richmond, VA for a rental house. A licensed local agent can quote the coverage.",
-  },
-  "/condo": {
-    title: "Condo Insurance Quote Richmond VA",
-    description:
-      "Request an HO-6 condo insurance quote in Richmond, VA. Include the unit details a licensed local agent needs to start the quote.",
-  },
-  "/renters": {
-    title: "Renters Insurance Richmond",
-    description:
-      "Request renters insurance in Richmond, VA for an apartment or rented home. A licensed local agent can quote HO-4 coverage.",
-  },
   "/prep-check": {
-    title: "Insurance Prep Check Richmond VA",
+    title: "Home Service Request Richmond VA",
     description:
-      "Not sure which Richmond, VA home fix or insurance quote to request? Send a short prep check and the licensed local agent can follow up.",
+      "Not sure which Richmond, VA home repair to request? Send a short request and a partner contractor can follow up.",
   },
   "/readiness": {
-    title: "Insurance Readiness Check Richmond VA",
+    title: "Home Readiness Check Richmond VA",
     description:
-      "Answer a short Richmond, VA home checklist about the roof, water, crawl space, and gutters. The summary is not an inspection or a quote.",
+      "Answer a short Richmond, VA home checklist about the roof, water, crawl space, HVAC, and gutters. The summary is not an inspection or a quote.",
   },
   "/prep": {
-    title: "Insurance Prep Guide Richmond VA",
+    title: "Home Condition Guide Richmond VA",
     description:
-      "What insurers often inspect on a Richmond, VA house, plus Virginia renewal-notice basics and a homeowner checklist.",
+      "A Richmond, VA homeowner checklist for roof, water, crawl space, HVAC, and gutter condition, plus notes on issues that can matter to insurers.",
   },
   "/privacy": {
     title: "Privacy Policy",
-    description: "How Richmond Quotes collects, uses, and shares Richmond-area home and insurance requests.",
+    description: "How Richmond Quotes collects, uses, and shares Richmond-area home repair and maintenance requests.",
   },
   "/terms": {
     title: "Terms",
-    description: "Terms for Richmond, VA home-service requests and insurance quote requests on Richmond Quotes.",
+    description: "Terms for Richmond, VA home repair and maintenance requests on Richmond Quotes.",
   },
   "/credits": {
     title: "Photo Credits",

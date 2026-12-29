@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { appendLeadSource } from "@/lib/attribution";
-import { brand, homeConsentText, insuranceConsentText } from "@/lib/brand";
+import { brand, homeConsentText } from "@/lib/brand";
 import type { Niche, NicheField } from "@/lib/niches";
 import { isRichmondAreaZip } from "@/lib/zips";
 
@@ -137,13 +137,7 @@ export function LeadForm({ niche }: { niche: Niche }) {
           <span className={step >= 1 ? "on" : ""} />
           <span className={step >= 2 ? "on" : ""} />
         </div>
-        <p className="hint">
-          {step === 1
-            ? niche.category === "insurance"
-              ? "Tell us about the coverage."
-              : "Tell us about the job."
-            : "How should we reach you?"}
-        </p>
+        <p className="hint">{step === 1 ? "Tell us about the job." : "How should we reach you?"}</p>
       </div>
 
       {fields.map((field) => {
@@ -250,13 +244,14 @@ export function LeadForm({ niche }: { niche: Niche }) {
       })}
 
       <div hidden={step !== 2}>
+        <label className="consent optional-agent">
+          <input type="checkbox" name="insurance_agent_contact" value="yes" />
+          <span>{brand.insuranceAgentLabel}</span>
+        </label>
         <label className="consent">
           <input type="checkbox" name="consent" value="yes" />
           <span>
-            {niche.category === "insurance" || niche.category === "prep"
-              ? insuranceConsentText()
-              : homeConsentText()}{" "}
-            Message and data rates may apply. Consent is not a condition of purchase. See the{" "}
+            {homeConsentText()} Message and data rates may apply. Consent is not a condition of purchase. See the{" "}
             <Link href="/privacy">Privacy Policy</Link> and <Link href="/terms">Terms</Link>.
           </span>
         </label>
@@ -276,9 +271,8 @@ export function LeadForm({ niche }: { niche: Niche }) {
         </button>
       </div>
       <p className="hint">
-        {niche.category === "insurance" || niche.category === "prep"
-          ? `${brand.licenseLine}. Quotes and coverage are subject to underwriting and carrier approval. A carrier is not guaranteed to accept or renew a policy.`
-          : "Richmond Quotes shares this request with partner contractors. We do not perform the work ourselves."}
+        Richmond Quotes shares this request with partner contractors. We do not perform the work ourselves. An
+        independent insurance agent is contacted only if you check that optional box.
       </p>
     </form>
   );

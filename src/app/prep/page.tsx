@@ -4,12 +4,12 @@ import { seoFor } from "@/lib/seo";
 
 const prepFaq = [
   {
-    q: "Does a better-kept house guarantee renewal?",
-    a: "No. An insurer decides whether to accept, renew, or price a policy.",
+    q: "Does a better-kept house guarantee anything?",
+    a: "No. This guide is general information. A contractor decides whether to take a job, and an insurer decides whether to accept, renew, or price a policy.",
   },
   {
-    q: "Does this site quote insurance?",
-    a: "Yes. A licensed local agent can quote home, auto, home and auto, landlord, condo, and renters coverage through the brokerage. Multiple carriers. No carrier loyalty. We shop it for you. A quote depends on underwriting and carrier approval.",
+    q: "Does this site sell insurance?",
+    a: "No. Each form has an optional box if you want an independent insurance agent to contact you about home and auto coverage. Leaving the box unchecked means the request is not shared with an agent.",
   },
   {
     q: "Who does the home repairs?",
@@ -29,14 +29,13 @@ export default function PrepPage() {
       <JsonLd data={faqJsonLd(prepFaq)} />
       <div className="wrap">
         <p className="eyebrow">Richmond homeowners</p>
-        <h1>Insurance prep guide</h1>
+        <h1>Home condition guide</h1>
         <p>
-          This page is general information about getting a house ready for a policy review. A licensed local
-          agent can quote coverage through the brokerage. Quotes and coverage are subject to underwriting and
-          carrier approval. A carrier is not guaranteed to accept, renew, or set a particular price.
+          This page is general information about the condition of a house. Issues such as an old roof or past
+          water damage can matter to insurers. This site does not sell insurance and does not inspect the house.
         </p>
 
-        <h2>What insurers often look at</h2>
+        <h2>What often matters on a house</h2>
         <p>
           The Insurance Information Institute says roof age, condition, material, and shape can affect how an
           insurer assesses risk. It also says that if a roof is over 20 years old when someone applies, most
@@ -115,38 +114,25 @@ export default function PrepPage() {
           .
         </p>
 
-        <h2>Prep checklist</h2>
+        <h2>Home checklist</h2>
         <ul>
           <li>Find the roof age, or gather receipts, permits, or an inspection if you do not know it.</li>
           <li>Look for missing or curling shingles, leaks, and debris on the roof.</li>
           <li>Clear gutters and check that downspouts carry water away from the foundation.</li>
           <li>Note past leaks, stains, mold, or a musty crawl space, and whether repairs were finished.</li>
           <li>Look for foundation cracks, sticking doors, or uneven floors.</li>
+          <li>Note whether the heating or cooling system is working, and whether it is a heat pump.</li>
           <li>Trim limbs that touch or hang over the roof.</li>
-          <li>Keep photos and repair records. An insurer may ask for them.</li>
-          <li>Read any nonrenewal notice for the stated reason and the 10-day review window.</li>
+          <li>Keep photos and repair records.</li>
         </ul>
 
         <h2>Questions</h2>
-        <details className="more">
-          <summary>Does a better-kept house guarantee renewal?</summary>
-          <p>No. An insurer decides whether to accept, renew, or price a policy.</p>
-        </details>
-        <details className="more">
-          <summary>Does this site quote insurance?</summary>
-          <p>
-            Yes. A licensed local agent can quote home, auto, home and auto, landlord, condo, and renters
-            coverage through the brokerage. Multiple carriers. No carrier loyalty. We shop it for you. A quote
-            depends on underwriting and carrier approval.
-          </p>
-        </details>
-        <details className="more">
-          <summary>Who does the home repairs?</summary>
-          <p>
-            Home-service requests may be shared with partner contractors. Those contractors are expected to hold
-            the licenses their work requires. This site does not perform the repairs.
-          </p>
-        </details>
+        {prepFaq.map((item) => (
+          <details className="more" key={item.q}>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
       </div>
     </main>
   );

@@ -1,8 +1,8 @@
 # Richmond Quotes
 
-Licensed local property and casualty site for Richmond City, Henrico, Chesterfield, and Hanover. Visitors can send a short Quick Quote, a home-service request, or an insurance quote request. Insurance quotes are handled by the licensed agent through the brokerage. Home-service requests may be shared with partner contractors.
+Home repair and maintenance requests for Richmond City, Henrico, Chesterfield, and Hanover. Visitors can send a short Quick Quote or a longer request for water damage and mold, roofing, foundation and crawl space, HVAC, gutter cleaning, or home cleaning. Requests may be shared with partner contractors.
 
-Quotes and coverage are subject to underwriting and carrier approval. A carrier is not guaranteed to accept or renew a policy. The footer shows “Licensed P&C agent, License #1475894.” The site does not publish an agent name, NPN, or brokerage name.
+Each form has an optional, unchecked box asking an independent insurance agent to contact the visitor about home and auto coverage. The site does not sell insurance and does not publish an agent name, license number, or brokerage name.
 
 ## Run locally
 
@@ -17,7 +17,7 @@ Locally, data is stored in `.pglite/`. On the published app, data is stored in t
 
 ## Add a niche
 
-Add an entry to `src/lib/niches.ts` or `src/lib/insurance-niches.ts`. The home page, landing page, form, and admin filter are driven by that list.
+Add an entry to `src/lib/niches.ts`. The home page, landing page, form, sitemap, and admin filter are driven by that list.
 
 ## Admin
 

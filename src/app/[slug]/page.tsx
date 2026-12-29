@@ -3,7 +3,6 @@ import { JsonLd } from "@/components/JsonLd";
 import { LeadForm } from "@/components/LeadForm";
 import { Photo } from "@/components/Photo";
 import { StickyCta } from "@/components/StickyCta";
-import { brand } from "@/lib/brand";
 import { getNiche, niches } from "@/lib/niches";
 import { nichePhoto, photos } from "@/lib/photos";
 import { faqJsonLd } from "@/lib/schema";
@@ -70,18 +69,10 @@ export default async function NichePage({ params }: { params: Promise<{ slug: st
               ))}
             </ul>
             <p className="muted">{niche.localNote}</p>
-            {niche.category === "insurance" || niche.category === "prep" ? (
-              <div className="quote-notes">
-                <p>{brand.licenseLine}</p>
-                <p>{brand.carrierLine}</p>
-                <p>{brand.coverageLimit}</p>
-              </div>
-            ) : (
-              <p className="muted">
-                Home-service requests may be shared with partner contractors. This site does not perform the
-                work.
-              </p>
-            )}
+            <p className="muted">
+              Home-service requests may be shared with partner contractors. This site does not perform the work.
+              An independent insurance agent is contacted only if you check that optional box on the form.
+            </p>
           </div>
           <div id="request">
             <LeadForm niche={niche} />

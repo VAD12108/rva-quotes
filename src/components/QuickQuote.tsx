@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { appendLeadSource } from "@/lib/attribution";
-import { brand, homeConsentText, insuranceConsentText } from "@/lib/brand";
+import { brand, homeConsentText } from "@/lib/brand";
 import { niches } from "@/lib/niches";
 import { isRichmondAreaZip } from "@/lib/zips";
 
@@ -11,7 +11,7 @@ const choices = [
   ...niches
     .filter((niche) => niche.category !== "prep")
     .map((niche) => ({ value: niche.slug, label: niche.name })),
-  { value: "prep-check", label: "Not sure / insurance prep check" },
+  { value: "prep-check", label: "Not sure" },
 ];
 
 export function QuickQuote() {
@@ -21,8 +21,6 @@ export function QuickQuote() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState("");
   const [pending, setPending] = useState(false);
-  const insurance = niches.find((niche) => niche.slug === need)?.category === "insurance";
-
   function continueStep(form: HTMLFormElement) {
     const data = new FormData(form);
     const next: Record<string, string> = {};
@@ -148,11 +146,14 @@ export function QuickQuote() {
       </label>
 
       <div hidden={step !== 2}>
+        <label className="consent optional-agent">
+          <input type="checkbox" name="insurance_agent_contact" value="yes" />
+          <span>{brand.insuranceAgentLabel}</span>
+        </label>
         <label className="consent">
           <input type="checkbox" name="consent" value="yes" />
           <span>
-            {insurance || need === "prep-check" ? insuranceConsentText() : homeConsentText()}{" "}
-            Message and data rates may apply. Consent is not a condition of purchase. See the{" "}
+            {homeConsentText()} Message and data rates may apply. Consent is not a condition of purchase. See the{" "}
             <Link href="/privacy">Privacy Policy</Link> and <Link href="/terms">Terms</Link>.
           </span>
         </label>
@@ -170,7 +171,7 @@ export function QuickQuote() {
           {step === 1 ? "Continue" : pending ? "Sending…" : "Get My Quote"}
         </button>
       </div>
-      <p className="hint">{brand.licenseLine}</p>
+      <p className="hint">Requests go to partner contractors. The insurance-agent box is optional and starts unchecked.</p>
     </form>
   );
 }

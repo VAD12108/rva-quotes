@@ -466,7 +466,7 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
 }
 
 @media (min-width: 800px) {
-  .filters { grid-template-columns: repeat(5, 1fr); align-items: end; }
+  .filters { grid-template-columns: repeat(3, 1fr); align-items: end; }
 }
 
 .pill {
@@ -477,6 +477,13 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
   font-size: 0.8rem;
   font-weight: 700;
 }
+
+.pill.insurance-yes {
+  background: #e8eef8;
+  color: var(--navy);
+}
+
+.consent.optional-agent { margin-bottom: 10px; }
 
 .stack { display: grid; gap: 8px; }
 
@@ -530,6 +537,15 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
   margin: 0 0 28px;
 }
 
+.option-grid.featured { grid-template-columns: repeat(2, 1fr); }
+
+.option-grid.more-services {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 720px;
+}
+
+.option-grid.more-services .option { min-height: 48px; }
+
 .option {
   display: flex;
   align-items: center;
@@ -582,7 +598,8 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
   .hero-copy { grid-column: 1; grid-row: 1; }
   .hero-actions { grid-column: 1; grid-row: 2; }
   .quick-quote { grid-column: 2; grid-row: 1 / span 2; }
-  .option-grid { grid-template-columns: repeat(3, 1fr); }
+  .option-grid { grid-template-columns: repeat(4, 1fr); }
+  .option-grid.more-services { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 720px) {

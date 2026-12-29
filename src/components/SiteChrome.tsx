@@ -10,7 +10,7 @@ export function SiteHeader() {
         </Link>
         <nav className="nav" aria-label="Primary">
           <Link href="/readiness">Readiness check</Link>
-          <Link href="/prep">Prep guide</Link>
+          <Link href="/prep">Home guide</Link>
           <Link href="/#quotes">Quotes</Link>
           <Link className="button" href="/readiness">
             Start the check
@@ -25,12 +25,11 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="wrap">
-        <p>{brand.licenseLine}</p>
         <p>{brand.shortDisclaimer}</p>
         <p>
           <Link href="/privacy">Privacy Policy</Link>
           <Link href="/terms">Terms</Link>
-          <Link href="/prep">Prep guide</Link>
+          <Link href="/prep">Home guide</Link>
           <Link href="/credits">Photo credits</Link>
         </p>
       </div>
