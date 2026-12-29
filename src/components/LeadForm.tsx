@@ -278,7 +278,7 @@ export function LeadForm({ niche }: { niche: Niche }) {
       <p className="hint">
         {niche.category === "insurance" || niche.category === "prep"
           ? `${brand.licenseLine}. Quotes and coverage are subject to underwriting and carrier approval. A carrier is not guaranteed to accept or renew a policy.`
-          : "RVA Cover Prep shares this request with partner contractors. We do not perform the work ourselves."}
+          : "Richmond Quotes shares this request with partner contractors. We do not perform the work ourselves."}
       </p>
     </form>
   );

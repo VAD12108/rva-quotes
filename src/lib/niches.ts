@@ -152,7 +152,7 @@ export const niches: Niche[] = [
     faq: [
       {
         q: "Does this site send a restoration crew?",
-        a: "No. RVA Cover Prep collects your request and shares it with partner companies. A partner may call, text, or email you. Arrival times and pricing come from that company, not from this site.",
+        a: "No. Richmond Quotes collects your request and shares it with partner companies. A partner may call, text, or email you. Arrival times and pricing come from that company, not from this site.",
       },
       {
         q: "What should I do while I wait for a call?",

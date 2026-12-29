@@ -13,12 +13,12 @@ export default function TermsPage() {
         <h1>Terms</h1>
         <p>Last updated: December 28, 2026</p>
         <p>
-          These terms cover your use of the RVA Cover Prep website. By submitting a request, you agree to them.
+          These terms cover your use of the Richmond Quotes website. By submitting a request, you agree to them.
         </p>
 
         <h2>What this site is</h2>
         <p>
-          RVA Cover Prep is operated by a licensed Virginia property and casualty agent working through an
+          Richmond Quotes is operated by a licensed Virginia property and casualty agent working through an
           insurance brokerage. The agent helps Richmond homeowners get a house ready for a policy review and
           quotes home, auto, home and auto, landlord, condo, and renters coverage through the brokerage. The
           agent is independent, works with multiple carriers, and has no loyalty to any single carrier. Home
@@ -51,7 +51,7 @@ export default function TermsPage() {
           The consent box on each form is required to submit a request. On an insurance request, you agree that
           the licensed P&C agent and brokerage for this site may contact you by phone, text, or email about that request, including at the
           number and email you provide, and including with automated technology or prerecorded messages where
-          permitted by law. On a home-service request, you agree that RVA Cover Prep and its partner contractors
+          permitted by law. On a home-service request, you agree that Richmond Quotes and its partner contractors
           may contact you the same way. Consent is not a condition of purchase. Message and data rates may
           apply.
         </p>
@@ -70,7 +70,7 @@ export default function TermsPage() {
 
         <h2>Limitation</h2>
         <p>
-          To the extent the law allows, RVA Cover Prep is not responsible for a carrier’s underwriting or
+          To the extent the law allows, Richmond Quotes is not responsible for a carrier’s underwriting or
           coverage decision, or for a partner contractor’s acts, omissions, quotes, or work, or for delays in
           someone contacting you.
         </p>

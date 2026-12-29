@@ -1,4 +1,4 @@
-# RVA Cover Prep
+# Richmond Quotes
 
 Licensed local property and casualty site for Richmond City, Henrico, Chesterfield, and Hanover. Visitors can send a short Quick Quote, a home-service request, or an insurance quote request. Insurance quotes are handled by the licensed agent through the brokerage. Home-service requests may be shared with partner contractors.
 

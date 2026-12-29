@@ -1,5 +1,5 @@
 export const brand = {
-  name: "RVA Cover Prep",
+  name: "Richmond Quotes",
   licenseLine: "Licensed P&C agent, License #1475894",
   heroSubline: "Licensed local agent. Home fixes and insurance quotes in one place.",
   carrierLine: "Multiple carriers. No carrier loyalty. We shop it for you.",
@@ -14,5 +14,5 @@ export function insuranceConsentText(): string {
 }
 
 export function homeConsentText(): string {
-  return "I agree to be contacted by phone, text, or email by RVA Cover Prep and its partner contractors about my request.";
+  return "I agree to be contacted by phone, text, or email by Richmond Quotes and its partner contractors about my request.";
 }

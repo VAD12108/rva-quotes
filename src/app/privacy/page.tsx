@@ -13,7 +13,7 @@ export default function PrivacyPage() {
         <h1>Privacy Policy</h1>
         <p>Last updated: December 28, 2026</p>
         <p>
-          RVA Cover Prep (“we,” “us”) is a licensed local property and casualty agency. People in the Richmond,
+          Richmond Quotes (“we,” “us”) is a licensed local property and casualty agency. People in the Richmond,
           Virginia area can send a home-service request, an insurance-readiness request, or an insurance quote
           request. This policy explains what we collect, why we collect it, and who receives it.
         </p>
@@ -62,7 +62,7 @@ export default function PrivacyPage() {
           If you check the consent box on an insurance request, you agree that the licensed P&C agent and brokerage for this site may
           contact you about that request by phone, text, or email, including with automated technology or
           prerecorded messages where the law allows. If you check the consent box on a home-service request, you
-          agree that RVA Cover Prep and its partner contractors may contact you the same way. Consent is not a
+          agree that Richmond Quotes and its partner contractors may contact you the same way. Consent is not a
           condition of buying any goods or services. Message and data rates may apply. You can ask a caller to
           stop contacting you. Reply STOP to a text to opt out of further texts from that sender, where that
           option is offered.

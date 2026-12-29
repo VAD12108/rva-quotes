@@ -78,20 +78,20 @@ export const pageSeo: Record<string, { title: string; description: string }> = {
   },
   "/privacy": {
     title: "Privacy Policy",
-    description: "How RVA Cover Prep collects, uses, and shares Richmond-area home and insurance requests.",
+    description: "How Richmond Quotes collects, uses, and shares Richmond-area home and insurance requests.",
   },
   "/terms": {
     title: "Terms",
-    description: "Terms for Richmond, VA home-service requests and insurance quote requests on RVA Cover Prep.",
+    description: "Terms for Richmond, VA home-service requests and insurance quote requests on Richmond Quotes.",
   },
   "/credits": {
     title: "Photo Credits",
-    description: "Photo sources and licenses for the Richmond, Virginia images used on RVA Cover Prep.",
+    description: "Photo sources and licenses for the Richmond, Virginia images used on Richmond Quotes.",
   },
 };
 
 export function seoFor(path: string) {
-  return pageSeo[path] ?? { title: "RVA Cover Prep", description: pageSeo["/"].description };
+  return pageSeo[path] ?? { title: "Richmond Quotes", description: pageSeo["/"].description };
 }
 
 export function canonical(path: string) {
