@@ -3,14 +3,12 @@ import { JsonLd } from "@/components/JsonLd";
 import { LeadForm } from "@/components/LeadForm";
 import { Photo } from "@/components/Photo";
 import { StickyCta } from "@/components/StickyCta";
-import { getNiche, niches } from "@/lib/niches";
+import { getNiche } from "@/lib/niches";
 import { nichePhoto, photos } from "@/lib/photos";
 import { faqJsonLd } from "@/lib/schema";
 import { seoFor } from "@/lib/seo";
 
-export function generateStaticParams() {
-  return niches.map((niche) => ({ slug: niche.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

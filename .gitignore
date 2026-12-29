@@ -33,6 +33,11 @@ yarn-error.log*
 # local PGlite data
 .pglite/
 
+# Lead backups contain names, phones, emails, and photos
+leads-backup.json
+*-leads-backup.json
+
+
 # env files (can opt-in for committing if needed)
 .env*
 

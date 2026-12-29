@@ -34,7 +34,7 @@ export function readCookie(request: Request, name: string): string {
 }
 
 export function sessionCookie(token: string, maxAgeSeconds: number): string {
-  const secure = (process.env.CURSOR_APP_ID?.trim() ?? "") !== "" ? "; Secure" : "";
+  const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
   return `${ADMIN_COOKIE}=${encodeURIComponent(token)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAgeSeconds}${secure}`;
 }
 

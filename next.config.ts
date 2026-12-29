@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/admin", headers: noindex },
       { source: "/admin/:path*", headers: noindex },
+      { source: "/api/admin", headers: noindex },
+      { source: "/api/admin/:path*", headers: noindex },
     ];
   },
 };

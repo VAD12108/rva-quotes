@@ -1,4 +1,17 @@
-export const siteUrl = "https://rva-quotes.apps.grok.bot";
+const GROK_SITE_URL = "https://rva-quotes.apps.grok.bot";
+const DEFAULT_SITE_URL = "https://rvaquotes.com";
+
+function trimUrl(value: string): string {
+  return value.trim().replace(/\/$/, "");
+}
+
+/** Public site origin. SITE_URL wins. Grok Build keeps its apps.grok.bot address. */
+export function getSiteUrl(): string {
+  const configured = trimUrl(process.env.SITE_URL ?? "");
+  if (configured) return configured;
+  if ((process.env.CURSOR_APP_ID ?? "").trim() !== "") return GROK_SITE_URL;
+  return DEFAULT_SITE_URL;
+}
 
 export const pageSeo: Record<string, { title: string; description: string }> = {
   "/": {
@@ -70,5 +83,6 @@ export function seoFor(path: string) {
 }
 
 export function canonical(path: string) {
+  const siteUrl = getSiteUrl();
   return path === "/" ? siteUrl : `${siteUrl}${path}`;
 }

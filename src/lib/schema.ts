@@ -1,5 +1,5 @@
 import { brand } from "./brand";
-import { siteUrl } from "./seo";
+import { getSiteUrl } from "./seo";
 
 export function localBusinessJsonLd() {
   return {
@@ -8,7 +8,7 @@ export function localBusinessJsonLd() {
     name: brand.name,
     description:
       "Home repair and maintenance requests for Richmond, Virginia homeowners. Partner contractors can follow up on water damage, roofing, foundation, HVAC, gutters, and cleaning.",
-    url: siteUrl,
+    url: getSiteUrl(),
     areaServed: [
       { "@type": "City", name: "Richmond", containedInPlace: { "@type": "State", name: "Virginia" } },
       { "@type": "AdministrativeArea", name: "Henrico County, Virginia" },

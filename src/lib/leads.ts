@@ -135,6 +135,79 @@ export async function deleteLead(id: string): Promise<boolean> {
   return rows.length > 0;
 }
 
+export type LeadBackup = {
+  id: string;
+  created_at: string;
+  niche: string;
+  status: string;
+  name: string;
+  phone: string;
+  email: string;
+  zip: string;
+  out_of_area: boolean;
+  consent: boolean;
+  fields: Record<string, string | string[]>;
+  photo_mime: string | null;
+  photo_base64: string | null;
+  utm_source: string;
+  utm_medium: string;
+  utm_campaign: string;
+  referrer: string;
+};
+
+export async function exportLeadsForTransfer(): Promise<LeadBackup[]> {
+  const rows = await sql<{
+    id: string;
+    created_at: Date | string;
+    niche: string;
+    status: string;
+    name: string;
+    phone: string;
+    email: string;
+    zip: string;
+    out_of_area: boolean;
+    consent: boolean;
+    fields: Record<string, string | string[]> | string;
+    photo_mime: string | null;
+    photo_bytes: Buffer | Uint8Array | null;
+    utm_source: string;
+    utm_medium: string;
+    utm_campaign: string;
+    referrer: string;
+  }>(
+    `select id, created_at, niche, status, name, phone, email, zip, out_of_area, consent, fields,
+            photo_mime, photo_bytes, utm_source, utm_medium, utm_campaign, referrer
+     from leads
+     order by created_at asc`,
+  );
+  return rows.map((row) => {
+    const bytes = row.photo_bytes
+      ? Buffer.isBuffer(row.photo_bytes)
+        ? row.photo_bytes
+        : Buffer.from(row.photo_bytes)
+      : null;
+    return {
+      id: row.id,
+      created_at: asIso(row.created_at),
+      niche: row.niche,
+      status: row.status,
+      name: row.name,
+      phone: row.phone,
+      email: row.email,
+      zip: row.zip,
+      out_of_area: Boolean(row.out_of_area),
+      consent: Boolean(row.consent),
+      fields: asFields(row.fields),
+      photo_mime: row.photo_mime,
+      photo_base64: bytes ? bytes.toString("base64") : null,
+      utm_source: row.utm_source ?? "",
+      utm_medium: row.utm_medium ?? "",
+      utm_campaign: row.utm_campaign ?? "",
+      referrer: row.referrer ?? "",
+    };
+  });
+}
+
 export async function getLeadPhoto(id: string): Promise<{ mime: string; bytes: Buffer } | null> {
   const rows = await sql<{ photo_mime: string | null; photo_bytes: Buffer | Uint8Array | null }>(
     "select photo_mime, photo_bytes from leads where id = $1",

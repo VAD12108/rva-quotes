@@ -3,8 +3,13 @@ import { PGlite } from "@electric-sql/pglite";
 import pg from "pg";
 
 const databaseUrl = process.env.DATABASE_URL?.trim() ?? "";
-const published = (process.env.CURSOR_APP_ID?.trim() ?? "") !== "";
 const cache = globalThis as unknown as { dbPool?: pg.Pool; dbLocal?: Promise<PGlite> };
+
+function isBuild(): boolean {
+  return (
+    process.env.npm_lifecycle_event === "build" || process.env.NEXT_PHASE === "phase-production-build"
+  );
+}
 
 export async function sql<T = Record<string, unknown>>(
   text: string,
@@ -14,10 +19,8 @@ export async function sql<T = Record<string, unknown>>(
     cache.dbPool ??= new pg.Pool({ connectionString: databaseUrl, max: 5 });
     return (await cache.dbPool.query(text, params)).rows as T[];
   }
-  const building =
-    process.env.npm_lifecycle_event === "build" || process.env.NEXT_PHASE === "phase-production-build";
-  if (published && !building) {
-    throw new Error("DATABASE_URL is not set: declare the database in cursor-app.json and publish again");
+  if (process.env.NODE_ENV === "production" && !isBuild()) {
+    throw new Error("DATABASE_URL is not set");
   }
   cache.dbLocal ??= startLocal().catch((error: unknown) => {
     cache.dbLocal = undefined;

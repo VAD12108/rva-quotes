@@ -13,7 +13,9 @@ npm run dev
 
 Open http://127.0.0.1:43123. The leads dashboard is at `/admin`.
 
-Locally, data is stored in `.pglite/`. On the published app, data is stored in the app Postgres database.
+Locally, data is stored in `.pglite/`. With `DATABASE_URL` set, data is stored in Postgres. `SITE_URL` sets canonical, sitemap, and Open Graph URLs. If `SITE_URL` is unset, Grok Build keeps `https://rva-quotes.apps.grok.bot` and other hosts use `https://rvaquotes.com`.
+
+Render deploy steps are in `DEPLOY.md`.
 
 ## Add a niche
 

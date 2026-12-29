@@ -9,7 +9,11 @@ if (url === "" || files.length === 0) {
   console.log("migrate: nothing to do");
   process.exit(0);
 }
-const client = new pg.Client({ connectionString: process.env.DATABASE_URL_UNPOOLED?.trim() || url });
+const connectUrl = process.env.DATABASE_URL_UNPOOLED?.trim() || url;
+const needsSsl = /render\.com|sslmode=require/i.test(connectUrl);
+const client = new pg.Client(
+  needsSsl ? { connectionString: connectUrl, ssl: { rejectUnauthorized: false } } : { connectionString: connectUrl },
+);
 await client.connect();
 try {
   await client.query("set lock_timeout = '60s'");

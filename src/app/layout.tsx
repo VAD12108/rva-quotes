@@ -3,7 +3,7 @@ import { Libre_Baskerville, Source_Sans_3 } from "next/font/google";
 import { AttributionCapture } from "@/components/AttributionCapture";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { brand } from "@/lib/brand";
-import { seoFor, siteUrl } from "@/lib/seo";
+import { getSiteUrl, seoFor } from "@/lib/seo";
 import "./globals.css";
 
 const serif = Libre_Baskerville({
@@ -21,29 +21,35 @@ const sans = Source_Sans_3({
 
 const home = seoFor("/");
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: home.title,
-    template: `%s · ${brand.name}`,
-  },
-  description: home.description,
-  alternates: { canonical: "/" },
-};
+export const dynamic = "force-dynamic";
+
+export function generateMetadata(): Metadata {
+  return {
+    metadataBase: new URL(getSiteUrl()),
+    title: {
+      default: home.title,
+      template: `%s · ${brand.name}`,
+    },
+    description: home.description,
+    alternates: { canonical: "/" },
+  };
+}
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const siteUrl = getSiteUrl();
+  const ogImage = `${siteUrl}/og.jpg`;
   return (
     <html lang="en">
       <head>
         <meta property="og:title" content={brand.name} />
         <meta property="og:description" content={home.description} />
-        <meta property="og:image" content="/og.jpg" />
+        <meta property="og:image" content={ogImage} />
         <meta property="og:image:type" content="image/jpeg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={brand.name} />
-        <meta name="twitter:image" content="/og.jpg" />
+        <meta name="twitter:image" content={ogImage} />
       </head>
       <body className={`${serif.variable} ${sans.variable}`}>
         <a className="skip" href="#content">
