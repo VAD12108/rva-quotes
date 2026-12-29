@@ -1,7 +1,8 @@
 export const brand = {
   name: "Richmond Quotes",
   email: "hello@rvaquotes.com",
-  heroSubline: "Water, roofing, foundation, HVAC, gutters, and cleaning.",
+  heroSubline:
+    "Tell us what's going on. We help you sort out what you need and find a local pro for the job.",
   shortDisclaimer:
     "Home-service requests may be shared with up to 3 partner contractors. This site does not perform the work.",
   contractorShareNote: "We share a request with up to 3 contractors.",

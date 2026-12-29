@@ -62,15 +62,25 @@ export default function HomePage() {
           <h2>What happens next</h2>
           <ol className="next-steps">
             <li>
-              <strong>Send your request</strong>
+              <strong>Tell us about the problem</strong>
             </li>
             <li>
-              <strong>A local contractor may reach out</strong>
+              <strong>We help you find a local pro</strong>
             </li>
             <li>
-              <strong>You decide</strong>
+              <strong>You decide who to hire</strong>
             </li>
           </ol>
+        </div>
+      </section>
+
+      <section className="section around-richmond">
+        <div className="wrap">
+          <h2>Around Richmond</h2>
+          <p>
+            From damp crawl spaces under Fan rowhouses to leaf-filled gutters in the West End, every part of
+            Richmond has its quirks.
+          </p>
         </div>
       </section>
 

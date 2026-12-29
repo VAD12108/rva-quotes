@@ -163,6 +163,11 @@ img { max-width: 100%; height: auto; display: block; }
 .hero-photo .lede,
 .hero-photo .muted { color: #f4f1ea; }
 
+.hero-photo h1,
+.hero-photo .lede {
+  text-shadow: 0 1px 10px rgba(16, 32, 48, 0.55);
+}
+
 .hero-photo h1 { max-width: 16ch; }
 
 .hero-photo .lede { max-width: 40rem; }
@@ -506,6 +511,7 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
 
 .hero-calm .hero-copy { padding: 0; }
 .hero-calm h1 { max-width: 14ch; }
+.hero-calm .lede { max-width: 28rem; }
 
 .hero-actions { margin: 0; }
 
@@ -586,6 +592,23 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
   padding: 14px 16px;
 }
 .secondary-link { margin: 0; }
+.around-richmond {
+  padding-top: 8px;
+}
+.around-richmond p {
+  margin: 0;
+  color: var(--muted);
+  max-width: 40rem;
+}
+.service-local-note {
+  margin: 20px 0;
+  padding: 14px 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.service-local-note p { margin: 0; }
+.service-local-note .eyebrow { margin-bottom: 6px; }
 .insurance-optin {
   display: grid;
   gap: 10px;

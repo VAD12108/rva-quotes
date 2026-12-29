@@ -53,7 +53,7 @@ export const niches: Niche[] = [
       "Optional photos help a company understand the damage before they reach you.",
     ],
     localNote:
-      "Heavy rain and storms around Richmond can push water into basements, crawl spaces, and first floors in neighborhoods from Church Hill and the Fan to Bon Air, Lakeside, and Mechanicsville. If water is near outlets or the electrical panel, stay clear of it.",
+      "Older Fan and Church Hill houses often sit close to the ground over a crawl space. After a hard rain, a clogged gutter or a yard that slopes toward the house can send water inside. If water is near outlets or the electrical panel, stay clear of it.",
     fields: [
       {
         name: "problem_type",
@@ -188,7 +188,7 @@ export const niches: Niche[] = [
       "Roof age and visible wear help a partner know what to ask on the first call.",
     ],
     localNote:
-      "Older roofs in the Fan, Museum District, and Church Hill, and newer roofs in Short Pump, Midlothian, and Glen Allen, fail in different ways. Wind, missing shingles, and ice or debris after a storm are common reasons people ask for an inspection.",
+      "Many Fan and Church Hill rowhouses have low-slope roofs hidden behind the front facade, so a leak can show up inside before you ever see damage.",
     fields: [
       {
         name: "service_needed",
@@ -301,7 +301,7 @@ export const niches: Niche[] = [
       "Say whether anyone has already inspected or repaired the problem.",
     ],
     localNote:
-      "Many Richmond-area houses sit on crawl spaces, including older homes in the city and ranches in Henrico and Chesterfield. Clay soil and humid summers can leave a crawl space damp, and that moisture is often tied to musty smells, mold, and floors that no longer feel level.",
+      "Many older Fan and Church Hill houses sit on crawl spaces. Humid summers and slow-draining clay soil can leave that space damp and the floors above musty.",
     fields: [
       {
         name: "issue",
@@ -413,7 +413,7 @@ export const niches: Niche[] = [
       "Mark the request as an emergency if the house has no heat or no cooling.",
     ],
     localNote:
-      "Richmond summers and winter cold snaps both drive HVAC calls. Heat pumps are common on houses across the city, Henrico, Chesterfield, and Hanover. If you smell gas, leave the house and call the gas utility or 911 before you submit a form.",
+      "Richmond summers are hot and humid, and winter still brings cold snaps. Heat pumps are common across the city, Henrico, Chesterfield, and Hanover. If you smell gas, leave the house and call the gas utility or 911 before you submit a form.",
     fields: [
       {
         name: "service_needed",
@@ -502,7 +502,7 @@ export const niches: Niche[] = [
       "Linear feet or home size is optional if you do not know it.",
     ],
     localNote:
-      "Leaf drop around older neighborhoods such as the Fan, Museum District, and Lakeside, and pine needles in parts of Chesterfield and Hanover, fill gutters quickly. Overflow can soak fascia, foundations, and crawl spaces after a hard rain.",
+      "In fall, leaves fill gutters quickly under the mature trees of Lakeside, Ginter Park, and the West End. Overflow can soak fascia and send water toward the foundation.",
     fields: [
       {
         name: "service_needed",
@@ -614,7 +614,7 @@ export const niches: Niche[] = [
       "Square footage is optional if you do not know it.",
     ],
     localNote:
-      "Move-out cleans are common around semester changes near VCU and the University of Richmond, and post-construction cleans follow renovations in older city houses and newer homes in Short Pump, Midlothian, and Mechanicsville.",
+      "Spring pollen settles on porches, sills, and floors across Richmond, which makes it a popular time for a deep clean.",
     fields: [
       {
         name: "service_type",
