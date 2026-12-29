@@ -36,10 +36,18 @@ export default function HomePage() {
         <div className="wrap hero-split">
           <div className="hero-copy">
             <p className="eyebrow">Richmond, VA</p>
-            <h1>Home repair quotes for Richmond.</h1>
+            <h1>Home repair quotes for the River City.</h1>
             <p className="lede">{brand.heroSubline}</p>
+            <p className="local-byline local-byline-hero">
+              Run by a Richmond local and VCU grad. Get guidance from years of experience with local homes and
+              contractors, without being tied to any one company.
+            </p>
           </div>
           <QuickQuote />
+          <p className="local-byline local-byline-after-form">
+            Run by a Richmond local and VCU grad. Get guidance from years of experience with local homes and
+            contractors, without being tied to any one company.
+          </p>
         </div>
       </section>
 
