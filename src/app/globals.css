@@ -510,8 +510,16 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
 }
 
 .hero-calm .hero-copy { padding: 0; }
-.hero-calm h1 { max-width: 14ch; }
+.hero-calm h1 { max-width: 16ch; }
 .hero-calm .lede { max-width: 28rem; }
+.local-byline {
+  margin: 10px 0 0;
+  color: #f4f1ea;
+  font-size: 0.92rem;
+  max-width: 28rem;
+  text-shadow: 0 1px 10px rgba(16, 32, 48, 0.55);
+}
+.local-byline-after-form { display: none; }
 
 .hero-actions { margin: 0; }
 
@@ -689,5 +697,11 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
   .hero-calm h1 { font-size: 1.7rem; }
   .hero-calm .lede { font-size: 1rem; }
   .quick-quote { padding: 14px; gap: 10px; }
+  .local-byline-hero { display: none; }
+  .local-byline-after-form {
+    display: block;
+    margin: 0;
+    max-width: none;
+  }
   #content, #services, #request, #request-form, #quick-quote, #quotes { scroll-margin-top: 108px; }
 }
