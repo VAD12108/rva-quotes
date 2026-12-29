@@ -72,7 +72,7 @@ export async function GET(request: Request) {
   return new Response(toCsv(headers, rows), {
     headers: {
       "content-type": "text/csv; charset=utf-8",
-      "content-disposition": 'attachment; filename="rva-quote-desk-leads.csv"',
+      "content-disposition": 'attachment; filename="rva-quotes-leads.csv"',
       "cache-control": "private, no-store",
     },
   });

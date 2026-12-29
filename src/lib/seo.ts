@@ -1,4 +1,4 @@
-export const siteUrl = "https://rva-quote-desk.apps.grok.bot";
+export const siteUrl = "https://rva-quotes.apps.grok.bot";
 
 export const pageSeo: Record<string, { title: string; description: string }> = {
   "/": {
