@@ -7,7 +7,7 @@ export function localBusinessJsonLd() {
     "@type": "LocalBusiness",
     name: brand.name,
     description:
-      "Home repair and maintenance requests for Richmond, Virginia homeowners. Partner contractors can follow up on water damage, roofing, foundation, HVAC, gutters, and cleaning.",
+      "Home repair quotes for Richmond, Virginia homeowners. Partner contractors can follow up on water damage, roofing, foundation, HVAC, gutters, and cleaning.",
     url: getSiteUrl(),
     areaServed: [
       { "@type": "City", name: "Richmond", containedInPlace: { "@type": "State", name: "Virginia" } },

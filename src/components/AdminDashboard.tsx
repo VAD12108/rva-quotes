@@ -223,8 +223,11 @@ export function AdminDashboard({ viewerLabel }: { viewerLabel: string }) {
                         <div>
                           Insurance interest: {insuranceInterest(lead.fields) ? "yes, asked for an agent" : "no"}
                         </div>
+                        {lead.fields.insurance_consent === "yes" ? (
+                          <div>Insurance consent: yes</div>
+                        ) : null}
                         {Object.entries(lead.fields)
-                          .filter(([key]) => key !== "insurance_agent_contact")
+                          .filter(([key]) => key !== "insurance_agent_contact" && key !== "insurance_consent")
                           .map(([key, value]) => (
                             <div key={key}>
                               <strong>{key}:</strong> {formatValue(value)}

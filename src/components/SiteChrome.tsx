@@ -12,8 +12,8 @@ export function SiteHeader() {
           <Link href="/readiness">Readiness check</Link>
           <Link href="/prep">Home guide</Link>
           <Link href="/#quotes">Quotes</Link>
-          <Link className="button" href="/readiness">
-            Start the check
+          <Link className="button" href="/#quick-quote">
+            Get a quote
           </Link>
         </nav>
       </div>
@@ -26,6 +26,9 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="wrap">
         <p>{brand.shortDisclaimer}</p>
+        <p>
+          <a href={`mailto:${brand.email}`}>{brand.email}</a>
+        </p>
         <p>
           <Link href="/privacy">Privacy Policy</Link>
           <Link href="/terms">Terms</Link>

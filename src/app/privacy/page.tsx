@@ -1,3 +1,4 @@
+import { brand } from "@/lib/brand";
 import { seoFor } from "@/lib/seo";
 
 export const metadata = {
@@ -24,7 +25,9 @@ export default function PrivacyPage() {
           <li>A street address, if you choose to add one</li>
           <li>Details about the property, the problem, or the service you want</li>
           <li>Whether the request came from the short Quick Quote form</li>
-          <li>Whether you checked the optional box asking an independent insurance agent to contact you</li>
+          <li>
+            Whether you later asked, on the confirmation page, for an independent insurance agent to contact you
+          </li>
           <li>A photo, if you upload one</li>
           <li>The fact that you agreed to be contacted</li>
           <li>The campaign source, medium, and name from the link you used, if those are present</li>
@@ -39,8 +42,11 @@ export default function PrivacyPage() {
         <p>We use request information to:</p>
         <ul>
           <li>Receive and store your request</li>
-          <li>Share a home-service request with partner contractors</li>
-          <li>Share the request with an independent insurance agent only if you checked that optional box</li>
+          <li>Share a home-service request with up to 3 partner contractors</li>
+          <li>
+            Share the request with an independent insurance agent only if you asked for that contact on the
+            confirmation page
+          </li>
           <li>Contact you about the request</li>
           <li>Review or decline a request in our internal records</li>
           <li>Protect the site from spam and abuse</li>
@@ -48,11 +54,11 @@ export default function PrivacyPage() {
 
         <h2>Who we share it with</h2>
         <p>
-          Home-service requests may be shared with independent partner contractors, who may contact you by phone,
-          text, or email about the request you submitted. If you check the optional insurance box, the request
-          may also be shared with an independent insurance agent so that agent can contact you about coverage
-          options. If you leave that box unchecked, we do not share the request with an insurance agent. We do
-          not sell your information as a public mailing list.
+          Home-service requests may be shared with up to 3 independent partner contractors, who may contact you
+          by phone, text, or email about the request you submitted. If you ask on the confirmation page for an
+          independent insurance agent to contact you, the request may also be shared with that agent so the agent
+          can contact you about coverage options. If you do not make that optional request, we do not share the
+          request with an insurance agent. We do not sell your information as a public mailing list.
         </p>
         <p>
           We use hosting and database providers to operate the site. They process information only to provide
@@ -62,12 +68,11 @@ export default function PrivacyPage() {
         <h2>Calls, texts, and email</h2>
         <p>
           If you check the required consent box, you agree that Richmond Quotes and its partner contractors may
-          contact you about that request by phone, text, or email, including with automated technology or
-          prerecorded messages where the law allows. If you also check the optional insurance box, you agree that
-          an independent insurance agent may contact you the same way about coverage options. Consent is not a
-          condition of buying any goods or services. Message and data rates may apply. You can ask a caller to
-          stop contacting you. Reply STOP to a text to opt out of further texts from that sender, where that
-          option is offered.
+          contact you about that request by phone, text, or email. If you later ask an independent insurance
+          agent to contact you, you agree that the agent may contact you by phone, text, or email about coverage
+          options. Consent is not a condition of buying any goods or services. Message and data rates may apply.
+          You can ask a caller to stop contacting you. Reply STOP to a text to opt out of further texts from that
+          sender, where that option is offered.
         </p>
 
         <h2>How long we keep it</h2>
@@ -79,10 +84,15 @@ export default function PrivacyPage() {
 
         <h2>Your choices</h2>
         <p>
-          You can choose not to submit a form. Optional fields can be left blank, including the insurance-agent
-          box. After a Quick Quote, a longer form is optional. To ask about a request you already sent, contact
-          the contractor or agent who reached you, or submit a new request that says you want a privacy change
-          and include the phone number or email you used before.
+          You can choose not to submit a form. Optional fields can be left blank. The insurance-agent request on
+          the confirmation page is optional and starts unchecked. After a Quick Quote, a longer form is optional.
+          To ask about a request you already sent, or to request a privacy change, email{" "}
+          <a href={`mailto:${brand.email}`}>{brand.email}</a> and include the phone number or email you used.
+        </p>
+
+        <h2>Contact</h2>
+        <p>
+          Email <a href={`mailto:${brand.email}`}>{brand.email}</a>.
         </p>
 
         <h2>Children</h2>

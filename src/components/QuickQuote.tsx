@@ -10,7 +10,7 @@ import { isRichmondAreaZip } from "@/lib/zips";
 const choices = [
   ...niches
     .filter((niche) => niche.category !== "prep")
-    .map((niche) => ({ value: niche.slug, label: niche.name })),
+    .map((niche) => ({ value: niche.slug, label: niche.shortLabel })),
   { value: "prep-check", label: "Not sure" },
 ];
 
@@ -63,7 +63,7 @@ export function QuickQuote() {
     data.set("consent", "yes");
     appendLeadSource(data);
     try {
-      const response = await fetch("/api/leads", { method: "POST", body: data });
+      const response = await fetch("/api/leads", { method: "POST", body: data, credentials: "same-origin" });
       const payload = (await response.json()) as { errors?: Record<string, string>; error?: string };
       if (!response.ok) {
         setErrors(payload.errors ?? {});
@@ -86,15 +86,11 @@ export function QuickQuote() {
 
   return (
     <form className="quick-quote" id="quick-quote" onSubmit={onSubmit} noValidate>
-      <p className="eyebrow">Quick quote</p>
       <h2>Get a quote</h2>
-      <div className="step-track" aria-hidden="true">
+      <div className="step-track" role="img" aria-label={`Step ${step} of 2`}>
         <span className="on" />
         <span className={step === 2 ? "on" : ""} />
       </div>
-      <p className="hint">
-        Step {step} of 2. {step === 1 ? "Choose the need and ZIP." : "Add how we can reach you."}
-      </p>
       <input type="hidden" name="source" value="quick-quote" />
       <div className="hp" aria-hidden="true">
         <label>
@@ -103,18 +99,24 @@ export function QuickQuote() {
         </label>
       </div>
 
-      <label className="field" hidden={step !== 1}>
-        <span className="label">What do you need?</span>
-        <select name="niche" value={need} onChange={(event) => setNeed(event.target.value)}>
-          <option value="">Choose one</option>
+      <fieldset className="field service-picks" hidden={step !== 1}>
+        <legend>What do you need?</legend>
+        <div className="service-pick-grid">
           {choices.map((choice) => (
-            <option key={choice.value} value={choice.value}>
-              {choice.label}
-            </option>
+            <label className={need === choice.value ? "service-pick on" : "service-pick"} key={choice.value}>
+              <input
+                type="radio"
+                name="niche"
+                value={choice.value}
+                checked={need === choice.value}
+                onChange={() => setNeed(choice.value)}
+              />
+              <span>{choice.label}</span>
+            </label>
           ))}
-        </select>
+        </div>
         {errors.niche ? <p className="error">{errors.niche}</p> : null}
-      </label>
+      </fieldset>
 
       <label className="field" hidden={step !== 1}>
         <span className="label">ZIP code</span>
@@ -137,6 +139,7 @@ export function QuickQuote() {
       <label className="field" hidden={step !== 2}>
         <span className="label">Phone</span>
         <input name="phone" type="tel" inputMode="numeric" autoComplete="tel" />
+        <p className="hint">{brand.contractorShareNote}</p>
         {errors.phone ? <p className="error">{errors.phone}</p> : null}
       </label>
       <label className="field" hidden={step !== 2}>
@@ -146,10 +149,6 @@ export function QuickQuote() {
       </label>
 
       <div hidden={step !== 2}>
-        <label className="consent optional-agent">
-          <input type="checkbox" name="insurance_agent_contact" value="yes" />
-          <span>{brand.insuranceAgentLabel}</span>
-        </label>
         <label className="consent">
           <input type="checkbox" name="consent" value="yes" />
           <span>
@@ -171,7 +170,6 @@ export function QuickQuote() {
           {step === 1 ? "Continue" : pending ? "Sending…" : "Get My Quote"}
         </button>
       </div>
-      <p className="hint">Requests go to partner contractors. The insurance-agent box is optional and starts unchecked.</p>
     </form>
   );
 }

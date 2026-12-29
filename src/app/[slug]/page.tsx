@@ -68,8 +68,8 @@ export default async function NichePage({ params }: { params: Promise<{ slug: st
             </ul>
             <p className="muted">{niche.localNote}</p>
             <p className="muted">
-              Home-service requests may be shared with partner contractors. This site does not perform the work.
-              An independent insurance agent is contacted only if you check that optional box on the form.
+              Home-service requests may be shared with up to 3 partner contractors. This site does not perform the
+              work.
             </p>
           </div>
           <div id="request">

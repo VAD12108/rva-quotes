@@ -106,7 +106,7 @@ export function LeadForm({ niche }: { niche: Niche }) {
     appendLeadSource(data);
 
     try {
-      const response = await fetch("/api/leads", { method: "POST", body: data });
+      const response = await fetch("/api/leads", { method: "POST", body: data, credentials: "same-origin" });
       const payload = (await response.json()) as { ok?: boolean; errors?: Record<string, string>; error?: string };
       if (!response.ok) {
         setErrors(payload.errors ?? {});
@@ -237,6 +237,7 @@ export function LeadForm({ niche }: { niche: Niche }) {
               onChange={field.type === "zip" ? (event) => checkZip(event.currentTarget.value) : undefined}
             />
             {field.hint ? <p className="hint">{field.hint}</p> : null}
+            {field.name === "phone" ? <p className="hint">{brand.contractorShareNote}</p> : null}
             {field.type === "zip" && zipWarning ? <p className="warning">{zipWarning}</p> : null}
             {error ? <p className="error">{error}</p> : null}
           </label>
@@ -244,10 +245,6 @@ export function LeadForm({ niche }: { niche: Niche }) {
       })}
 
       <div hidden={step !== 2}>
-        <label className="consent optional-agent">
-          <input type="checkbox" name="insurance_agent_contact" value="yes" />
-          <span>{brand.insuranceAgentLabel}</span>
-        </label>
         <label className="consent">
           <input type="checkbox" name="consent" value="yes" />
           <span>
@@ -270,10 +267,7 @@ export function LeadForm({ niche }: { niche: Niche }) {
           {step === 1 ? "Continue" : pending ? "Sending…" : niche.cta}
         </button>
       </div>
-      <p className="hint">
-        Richmond Quotes shares this request with partner contractors. We do not perform the work ourselves. An
-        independent insurance agent is contacted only if you check that optional box.
-      </p>
+      <p className="hint">Richmond Quotes shares this request with partner contractors. We do not perform the work ourselves.</p>
     </form>
   );
 }

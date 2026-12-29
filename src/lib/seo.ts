@@ -15,9 +15,9 @@ export function getSiteUrl(): string {
 
 export const pageSeo: Record<string, { title: string; description: string }> = {
   "/": {
-    title: "Home Repair Quotes Richmond VA",
+    title: "Home Repair Quotes in Richmond, VA",
     description:
-      "Request water damage and mold, roofing, foundation, or HVAC quotes in Richmond, VA. Partner contractors can follow up. Gutter and home cleaning requests are also available.",
+      "Request home repair quotes in Richmond, VA for water damage and mold, roofing, foundation, HVAC, gutters, and home cleaning. Serving Richmond City, Henrico, Chesterfield, and Hanover.",
   },
   "/water-damage": {
     title: "Water Damage Restoration Richmond",

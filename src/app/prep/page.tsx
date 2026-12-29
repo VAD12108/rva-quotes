@@ -9,7 +9,7 @@ const prepFaq = [
   },
   {
     q: "Does this site sell insurance?",
-    a: "No. Each form has an optional box if you want an independent insurance agent to contact you about home and auto coverage. Leaving the box unchecked means the request is not shared with an agent.",
+    a: "No. After a request is sent, the confirmation page has an optional box if you want an independent insurance agent to contact you about home and auto coverage. Leaving the box unchecked means the request is not shared with an agent.",
   },
   {
     q: "Who does the home repairs?",

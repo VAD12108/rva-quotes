@@ -24,33 +24,34 @@ const home = seoFor("/");
 export const dynamic = "force-dynamic";
 
 export function generateMetadata(): Metadata {
+  const siteUrl = getSiteUrl();
   return {
-    metadataBase: new URL(getSiteUrl()),
+    metadataBase: new URL(siteUrl),
     title: {
       default: home.title,
       template: `%s · ${brand.name}`,
     },
     description: home.description,
     alternates: { canonical: "/" },
+    openGraph: {
+      title: home.title,
+      description: home.description,
+      url: siteUrl,
+      siteName: brand.name,
+      images: [{ url: "/og.jpg", width: 1200, height: 630, type: "image/jpeg" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: home.title,
+      description: home.description,
+      images: ["/og.jpg"],
+    },
   };
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const siteUrl = getSiteUrl();
-  const ogImage = `${siteUrl}/og.jpg`;
   return (
     <html lang="en">
-      <head>
-        <meta property="og:title" content={brand.name} />
-        <meta property="og:description" content={home.description} />
-        <meta property="og:image" content={ogImage} />
-        <meta property="og:image:type" content="image/jpeg" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={brand.name} />
-        <meta name="twitter:image" content={ogImage} />
-      </head>
       <body className={`${serif.variable} ${sans.variable}`}>
         <a className="skip" href="#content">
           Skip to content

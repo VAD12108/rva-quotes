@@ -741,10 +741,6 @@ export function getNiche(slug: string): Niche | undefined {
 }
 
 export const homeNiches = niches.filter((niche) => niche.category === "home");
-export const featuredNiches = homeNiches.filter((niche) =>
-  ["water-damage", "roofing", "foundation", "hvac"].includes(niche.slug),
-);
-export const moreNiches = homeNiches.filter((niche) => ["gutters", "home-cleaning"].includes(niche.slug));
 
 export const LEAD_STATUSES = ["new", "sold", "contacted", "rejected"] as const;
 export type LeadStatus = (typeof LEAD_STATUSES)[number];
