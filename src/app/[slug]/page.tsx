@@ -66,7 +66,10 @@ export default async function NichePage({ params }: { params: Promise<{ slug: st
                 <li key={point}>{point}</li>
               ))}
             </ul>
-            <p className="muted">{niche.localNote}</p>
+            <aside className="service-local-note">
+              <p className="eyebrow">Local note</p>
+              <p>{niche.localNote}</p>
+            </aside>
             <p className="muted">
               Home-service requests may be shared with up to 3 partner contractors. This site does not perform the
               work.

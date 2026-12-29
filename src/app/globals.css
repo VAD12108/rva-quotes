@@ -592,11 +592,23 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
   padding: 14px 16px;
 }
 .secondary-link { margin: 0; }
-.local-note {
-  margin: 14px 0 0;
-  color: var(--muted);
-  max-width: 46rem;
+.around-richmond {
+  padding-top: 8px;
 }
+.around-richmond p {
+  margin: 0;
+  color: var(--muted);
+  max-width: 40rem;
+}
+.service-local-note {
+  margin: 20px 0;
+  padding: 14px 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.service-local-note p { margin: 0; }
+.service-local-note .eyebrow { margin-bottom: 6px; }
 .insurance-optin {
   display: grid;
   gap: 10px;

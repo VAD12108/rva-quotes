@@ -188,7 +188,7 @@ export const niches: Niche[] = [
       "Roof age and visible wear help a partner know what to ask on the first call.",
     ],
     localNote:
-      "Older roofs in the Fan, Museum District, and Church Hill take wind and falling limbs differently from newer roofs in Short Pump and Midlothian. After a storm, missing shingles and debris in the valleys are common reasons people ask for a look.",
+      "Many Fan and Church Hill rowhouses have low-slope roofs hidden behind the front facade, so a leak can show up inside before you ever see damage.",
     fields: [
       {
         name: "service_needed",
@@ -301,7 +301,7 @@ export const niches: Niche[] = [
       "Say whether anyone has already inspected or repaired the problem.",
     ],
     localNote:
-      "Many older Fan and Church Hill houses sit on crawl spaces. Humid summers, plus clay subsoil that drains slowly in parts of the Piedmont, can leave that space damp and the floors above musty.",
+      "Many older Fan and Church Hill houses sit on crawl spaces. Humid summers and slow-draining clay soil can leave that space damp and the floors above musty.",
     fields: [
       {
         name: "issue",
@@ -502,7 +502,7 @@ export const niches: Niche[] = [
       "Linear feet or home size is optional if you do not know it.",
     ],
     localNote:
-      "In fall, leaves from the mature canopy in the Fan, Museum District, and Lakeside fill gutters quickly. Overflow can soak fascia and send water toward the foundation or crawl space.",
+      "In fall, leaves fill gutters quickly under the mature trees of Lakeside, Ginter Park, and the West End. Overflow can soak fascia and send water toward the foundation.",
     fields: [
       {
         name: "service_needed",
@@ -614,7 +614,7 @@ export const niches: Niche[] = [
       "Square footage is optional if you do not know it.",
     ],
     localNote:
-      "Move-out cleans pick up around semester changes near VCU and the University of Richmond. Older city houses and newer homes in Short Pump and Midlothian often need a different clean after a renovation or a move.",
+      "Spring pollen settles on porches, sills, and floors across Richmond, which makes it a popular time for a deep clean.",
     fields: [
       {
         name: "service_type",

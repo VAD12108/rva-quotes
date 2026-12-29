@@ -62,18 +62,24 @@ export default function HomePage() {
           <h2>What happens next</h2>
           <ol className="next-steps">
             <li>
-              <strong>Tell us what&apos;s going on</strong>
+              <strong>Tell us about the problem</strong>
             </li>
             <li>
-              <strong>We may help sort out the need and connect you with a local pro</strong>
+              <strong>We help you find a local pro</strong>
             </li>
             <li>
-              <strong>You decide</strong>
+              <strong>You decide who to hire</strong>
             </li>
           </ol>
-          <p className="local-note">
-            Older Fan and Church Hill houses often sit over crawl spaces that stay damp in humid weather. In
-            fall, leaves fill gutters quickly under the city&apos;s mature trees.
+        </div>
+      </section>
+
+      <section className="section around-richmond">
+        <div className="wrap">
+          <h2>Around Richmond</h2>
+          <p>
+            From damp crawl spaces under Fan rowhouses to leaf-filled gutters in the West End, every part of
+            Richmond has its quirks.
           </p>
         </div>
       </section>
