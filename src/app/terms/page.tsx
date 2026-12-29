@@ -20,16 +20,18 @@ export default function TermsPage() {
         <h2>What this site is</h2>
         <p>
           Richmond Quotes collects home repair and maintenance requests for Richmond City, Henrico, Chesterfield,
-          and Hanover. Requests may be shared with up to 3 partner contractors. This site does not perform the
-          work. The site does not sell insurance. An independent insurance agent may contact you about coverage
-          options only if you ask for that contact on the confirmation page.
+          and Hanover. Someone from Richmond Quotes may contact you to understand the request and help connect
+          you with a local pro. Requests may be shared with up to 3 partner contractors. This site does not
+          perform the work. The site does not sell insurance. An independent insurance agent may contact you
+          about coverage options only if you ask for that contact on the confirmation page.
         </p>
 
         <h2>Home-service requests</h2>
         <p>
           A home-service request may be shared with up to 3 partner contractors. Submitting that form does not
-          guarantee that a contractor will contact you, visit the property, offer a price, or do the work.
-          Timing, licensing, price, and workmanship are between you and the contractor you choose.
+          guarantee that Richmond Quotes or a contractor will contact you, that a contractor will be a match,
+          visit the property, offer a price, or do the work. Timing, licensing, price, and workmanship are
+          between you and the contractor you choose.
         </p>
 
         <h2>Optional insurance contact</h2>

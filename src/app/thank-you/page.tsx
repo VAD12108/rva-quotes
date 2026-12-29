@@ -21,8 +21,9 @@ export default async function ThankYouPage({
         <p className="eyebrow">Request received</p>
         <h1>Thank you. Your request is in.</h1>
         <p>
-          {niche ? `We saved your ${niche.name.toLowerCase()} request.` : "We saved your request."} A partner
-          contractor may contact you by phone, text, or email using the details you provided.
+          {niche ? `We saved your ${niche.name.toLowerCase()} request.` : "We saved your request."} Someone from
+          Richmond Quotes may reach out to understand the problem and help connect you with a local pro. A
+          partner contractor may also contact you by phone, text, or email.
         </p>
         <p className="muted">
           Home-service requests may be shared with up to 3 partner contractors. This site does not perform the

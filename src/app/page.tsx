@@ -62,15 +62,19 @@ export default function HomePage() {
           <h2>What happens next</h2>
           <ol className="next-steps">
             <li>
-              <strong>Send your request</strong>
+              <strong>Tell us what&apos;s going on</strong>
             </li>
             <li>
-              <strong>A local contractor may reach out</strong>
+              <strong>We may help sort out the need and connect you with a local pro</strong>
             </li>
             <li>
               <strong>You decide</strong>
             </li>
           </ol>
+          <p className="local-note">
+            Older Fan and Church Hill houses often sit over crawl spaces that stay damp in humid weather. In
+            fall, leaves fill gutters quickly under the city&apos;s mature trees.
+          </p>
         </div>
       </section>
 
