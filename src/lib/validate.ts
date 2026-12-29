@@ -121,9 +121,9 @@ export function validateLead(input: LeadInput): { ok: true; lead: ValidLead } | 
 
   if (quickQuote) cleaned.source = "quick-quote";
 
-  const agentContact = asString(input.fields.insurance_agent_contact).trim().toLowerCase();
-  cleaned.insurance_agent_contact =
-    agentContact === "yes" || agentContact === "on" || agentContact === "true" ? "yes" : "no";
+  // Insurance contact is recorded only after the thank-you opt-in, never from the quote form.
+  cleaned.insurance_agent_contact = "no";
+  cleaned.insurance_consent = "no";
 
   if (input.photo) {
     if (!["image/jpeg", "image/png", "image/webp"].includes(input.photo.mime)) {

@@ -393,7 +393,7 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
     gap: 2px 12px;
   }
   .nav a { min-height: 36px; font-size: 0.9rem; }
-  .nav .button { display: none; }
+  .nav .button { min-height: 40px; padding: 8px 14px; }
   .hero-copy { padding: 40px 0 32px; }
   #content, #services, #request, #request-form { scroll-margin-top: 108px; }
 }
@@ -530,6 +530,72 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
 .quick-quote .eyebrow { color: var(--brick); }
 .quote-button { width: 100%; }
 
+.service-picks { gap: 8px; }
+.service-pick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.service-pick {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+  font-weight: 650;
+  cursor: pointer;
+  text-align: center;
+}
+.service-pick input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.service-pick:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.service-pick.on {
+  border-color: var(--navy);
+  background: #eef3f7;
+  color: var(--navy);
+}
+.service-pick:last-child { grid-column: 1 / -1; }
+
+.next-steps-section { padding-top: 8px; }
+.next-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+.next-steps li {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.secondary-link { margin: 0; }
+.insurance-optin {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+@media (min-width: 800px) {
+  .next-steps { grid-template-columns: repeat(3, 1fr); }
+}
+
 .option-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -537,14 +603,7 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
   margin: 0 0 28px;
 }
 
-.option-grid.featured { grid-template-columns: repeat(2, 1fr); }
-
-.option-grid.more-services {
-  grid-template-columns: repeat(2, 1fr);
-  max-width: 720px;
-}
-
-.option-grid.more-services .option { min-height: 48px; }
+.option-grid.services-all { grid-template-columns: repeat(2, 1fr); margin-bottom: 0; }
 
 .option {
   display: flex;
@@ -598,13 +657,14 @@ input:focus, select:focus, textarea:focus, button:focus, a:focus {
   .hero-copy { grid-column: 1; grid-row: 1; }
   .hero-actions { grid-column: 1; grid-row: 2; }
   .quick-quote { grid-column: 2; grid-row: 1 / span 2; }
-  .option-grid { grid-template-columns: repeat(4, 1fr); }
-  .option-grid.more-services { grid-template-columns: repeat(2, 1fr); }
+  .option-grid { grid-template-columns: repeat(3, 1fr); }
+  .option-grid.services-all { grid-template-columns: repeat(3, 1fr); }
 }
 
 @media (max-width: 720px) {
-  .hero-split { padding: 18px 0 24px; gap: 14px; }
+  .hero-split { padding: 14px 0 20px; gap: 12px; }
   .hero-calm h1 { font-size: 1.7rem; }
   .hero-calm .lede { font-size: 1rem; }
+  .quick-quote { padding: 14px; gap: 10px; }
   #content, #services, #request, #request-form, #quick-quote, #quotes { scroll-margin-top: 108px; }
 }

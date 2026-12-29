@@ -2,7 +2,7 @@
 
 Home repair and maintenance requests for Richmond City, Henrico, Chesterfield, and Hanover. Visitors can send a short Quick Quote or a longer request for water damage and mold, roofing, foundation and crawl space, HVAC, gutter cleaning, or home cleaning. Requests may be shared with partner contractors.
 
-Each form has an optional, unchecked box asking an independent insurance agent to contact the visitor about home and auto coverage. The site does not sell insurance and does not publish an agent name, license number, or brokerage name.
+After a request is saved, the confirmation page has an optional, unchecked box asking an independent insurance agent to contact the visitor about home and auto coverage. The site does not sell insurance and does not publish an agent name, license number, or brokerage name. Public questions can go to hello@rvaquotes.com.
 
 ## Run locally
 

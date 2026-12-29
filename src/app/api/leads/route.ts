@@ -1,5 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
 import { sql } from "@/lib/db";
+import { hashOptinToken, newOptinToken, optinCookie } from "@/lib/insurance-optin";
 import { notifyNewLead } from "@/lib/notify";
 import { sanitizeLeadSource } from "@/lib/attribution";
 import { sniffImageMime, validateLead } from "@/lib/validate";
@@ -82,11 +83,12 @@ export async function POST(request: Request) {
   const id = randomUUID();
   const lead = checked.lead;
   const source = sanitizeLeadSource(fieldMap(form));
+  const optinToken = newOptinToken();
   await sql(
     `insert into leads (
       id, niche, status, name, phone, email, zip, out_of_area, consent, fields, photo_mime, photo_bytes,
-      utm_source, utm_medium, utm_campaign, referrer
-    ) values ($1, $2, 'new', $3, $4, $5, $6, $7, true, $8::jsonb, $9, $10, $11, $12, $13, $14)`,
+      utm_source, utm_medium, utm_campaign, referrer, insurance_optin_token_hash
+    ) values ($1, $2, 'new', $3, $4, $5, $6, $7, true, $8::jsonb, $9, $10, $11, $12, $13, $14, $15)`,
     [
       id,
       lead.niche,
@@ -102,10 +104,14 @@ export async function POST(request: Request) {
       source.utm_medium,
       source.utm_campaign,
       source.referrer,
+      hashOptinToken(optinToken),
     ],
   );
   await sql("insert into lead_rate_limits (ip_hash) values ($1)", [ipHash]);
   await notifyNewLead(id);
 
-  return Response.json({ ok: true, id, niche: lead.niche });
+  return Response.json(
+    { ok: true, niche: lead.niche },
+    { headers: { "set-cookie": optinCookie(id, optinToken) } },
+  );
 }

@@ -33,7 +33,7 @@ export async function GET(request: Request) {
     }
   }
   const extra = [...fieldNames]
-    .filter((name) => !["name", "phone", "email", "zip", "insurance_agent_contact"].includes(name))
+    .filter((name) => !["name", "phone", "email", "zip", "insurance_agent_contact", "insurance_consent"].includes(name))
     .sort();
   const headers = [
     "id",

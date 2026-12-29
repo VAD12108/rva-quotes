@@ -1,3 +1,4 @@
+import { brand } from "@/lib/brand";
 import { seoFor } from "@/lib/seo";
 
 export const metadata = {
@@ -19,24 +20,25 @@ export default function TermsPage() {
         <h2>What this site is</h2>
         <p>
           Richmond Quotes collects home repair and maintenance requests for Richmond City, Henrico, Chesterfield,
-          and Hanover. Requests may be shared with partner contractors. This site does not perform the work.
-          The site does not sell insurance. An independent insurance agent may contact you about coverage options
-          only if you check that optional box.
+          and Hanover. Requests may be shared with up to 3 partner contractors. This site does not perform the
+          work. The site does not sell insurance. An independent insurance agent may contact you about coverage
+          options only if you ask for that contact on the confirmation page.
         </p>
 
         <h2>Home-service requests</h2>
         <p>
-          A home-service request may be shared with a partner contractor. Submitting that form does not
+          A home-service request may be shared with up to 3 partner contractors. Submitting that form does not
           guarantee that a contractor will contact you, visit the property, offer a price, or do the work.
           Timing, licensing, price, and workmanship are between you and the contractor you choose.
         </p>
 
         <h2>Optional insurance contact</h2>
         <p>
-          Each form has an optional, unchecked box: Interested in shopping your home &amp; auto insurance? Check
-          to have an independent insurance agent contact you. Checking the box does not guarantee that an agent
-          will contact you, quote coverage, or that a carrier will accept or renew a policy. Leaving the box
-          unchecked means the request is not shared with an insurance agent.
+          After a request is saved, the confirmation page has an optional, unchecked box: Interested in shopping
+          your home &amp; auto insurance? Check to have an independent insurance agent contact you. Checking the
+          box is a request for that agent to contact you by phone, text, or email about coverage options. It does
+          not guarantee that an agent will contact you, quote coverage, or that a carrier will accept or renew a
+          policy. Leaving the box unchecked means the request is not shared with an insurance agent.
         </p>
 
         <h2>Your information</h2>
@@ -50,10 +52,14 @@ export default function TermsPage() {
         <p>
           The consent box on each form is required to submit a request. You agree that Richmond Quotes and its
           partner contractors may contact you by phone, text, or email about that request, including at the
-          number and email you provide, and including with automated technology or prerecorded messages where
-          permitted by law. If you check the optional insurance box, an independent insurance agent may contact
-          you the same way about coverage options. Consent is not a condition of purchase. Message and data
-          rates may apply.
+          number and email you provide. If you ask on the confirmation page for an independent insurance agent
+          to contact you, that agent may contact you by phone, text, or email about coverage options. Consent is
+          not a condition of purchase. Message and data rates may apply.
+        </p>
+
+        <h2>Contact</h2>
+        <p>
+          Email <a href={`mailto:${brand.email}`}>{brand.email}</a>.
         </p>
 
         <h2>Emergencies</h2>

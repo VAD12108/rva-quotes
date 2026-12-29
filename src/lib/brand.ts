@@ -1,13 +1,18 @@
 export const brand = {
   name: "Richmond Quotes",
-  heroSubline:
-    "Request water and mold, roofing, foundation, or HVAC help for a Richmond-area home. Partner contractors can follow up.",
+  email: "hello@rvaquotes.com",
+  heroSubline: "Water, roofing, foundation, HVAC, gutters, and cleaning.",
   shortDisclaimer:
-    "Home-service requests may be shared with partner contractors. If you ask for it, an independent insurance agent may also contact you about coverage options. This site does not perform the work.",
+    "Home-service requests may be shared with up to 3 partner contractors. This site does not perform the work.",
+  contractorShareNote: "We share a request with up to 3 contractors.",
   insuranceAgentLabel:
     "Interested in shopping your home & auto insurance? Check to have an independent insurance agent contact you.",
 };
 
 export function homeConsentText(): string {
-  return "I agree to be contacted by phone, text, or email by Richmond Quotes and its partner contractors about my request. Requests go to partner contractors. Only if I check the optional insurance box will an independent insurance agent also be asked to contact me about home and auto coverage.";
+  return "I agree that Richmond Quotes and its partner contractors may contact me by phone, text, or email about this request. A request may be shared with up to 3 contractors.";
+}
+
+export function insuranceConsentText(): string {
+  return "I agree that an independent insurance agent may contact me by phone, text, or email about home and auto coverage. This optional request is not a condition of purchase.";
 }
