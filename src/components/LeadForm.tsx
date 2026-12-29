@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { appendLeadSource } from "@/lib/attribution";
 import { brand, homeConsentText, insuranceConsentText } from "@/lib/brand";
 import type { Niche, NicheField } from "@/lib/niches";
 import { isRichmondAreaZip } from "@/lib/zips";
@@ -102,6 +103,7 @@ export function LeadForm({ niche }: { niche: Niche }) {
     const data = new FormData(form);
     data.set("niche", niche.slug);
     if (data.get("consent")) data.set("consent", "yes");
+    appendLeadSource(data);
 
     try {
       const response = await fetch("/api/leads", { method: "POST", body: data });

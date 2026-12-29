@@ -16,6 +16,10 @@ type Lead = {
   consent: boolean;
   fields: Record<string, string | string[]>;
   has_photo: boolean;
+  utm_source: string;
+  utm_medium: string;
+  utm_campaign: string;
+  referrer: string;
 };
 
 function formatValue(value: string | string[] | undefined): string {
@@ -45,7 +49,7 @@ export function AdminDashboard({ viewerLabel }: { viewerLabel: string }) {
     setError("");
     const response = await fetch(`/api/admin/leads${query ? `?${query}` : ""}`, { cache: "no-store" });
     if (!response.ok) {
-      setError("Could not load leads. Sign in with Grok Bot and try again.");
+      setError("Could not load leads. Enter the owner password and try again.");
       return;
     }
     const payload = (await response.json()) as { leads: Lead[] };
@@ -84,7 +88,18 @@ export function AdminDashboard({ viewerLabel }: { viewerLabel: string }) {
       <div className="wrap">
         <p className="eyebrow">Owner dashboard</p>
         <h1>Leads</h1>
-        <p className="muted">Signed in as {viewerLabel}. {leads.length} shown.</p>
+        <p className="muted">
+          Signed in as {viewerLabel}. {leads.length} shown.{" "}
+          <button
+            className="button secondary"
+            type="button"
+            onClick={() => {
+              void fetch("/api/admin/logout", { method: "POST" }).then(() => window.location.reload());
+            }}
+          >
+            Sign out
+          </button>
+        </p>
 
         <div className="filters card">
           <label className="field">
@@ -133,6 +148,7 @@ export function AdminDashboard({ viewerLabel }: { viewerLabel: string }) {
                 <th>Name</th>
                 <th>Contact</th>
                 <th>ZIP</th>
+                <th>Source</th>
                 <th>Status</th>
                 <th></th>
               </tr>
@@ -154,6 +170,12 @@ export function AdminDashboard({ viewerLabel }: { viewerLabel: string }) {
                   <td>
                     {lead.zip}
                     {lead.out_of_area ? <div className="pill">Out of area</div> : null}
+                  </td>
+                  <td>
+                    {lead.utm_source || lead.utm_medium || lead.utm_campaign
+                      ? [lead.utm_source, lead.utm_medium, lead.utm_campaign].filter(Boolean).join(" / ")
+                      : "Direct"}
+                    {lead.referrer ? <div className="muted">{lead.referrer}</div> : null}
                   </td>
                   <td>
                     <select value={lead.status} onChange={(event) => void setLeadStatus(lead.id, event.target.value)}>
@@ -180,7 +202,7 @@ export function AdminDashboard({ viewerLabel }: { viewerLabel: string }) {
                           </div>
                         ))}
                         {lead.has_photo ? (
-                          // Admin-only photo; the route checks Grok Bot identity.
+                          // Admin-only photo; the route checks the owner session.
                           // eslint-disable-next-line @next/next/no-img-element
                           <img className="photo" src={`/api/admin/photos/${lead.id}`} alt="Lead photo" />
                         ) : null}

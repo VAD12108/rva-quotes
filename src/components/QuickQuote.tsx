@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { appendLeadSource } from "@/lib/attribution";
 import { brand, homeConsentText, insuranceConsentText } from "@/lib/brand";
 import { niches } from "@/lib/niches";
 import { isRichmondAreaZip } from "@/lib/zips";
@@ -62,6 +63,7 @@ export function QuickQuote() {
     setFormError("");
     data.set("source", "quick-quote");
     data.set("consent", "yes");
+    appendLeadSource(data);
     try {
       const response = await fetch("/api/leads", { method: "POST", body: data });
       const payload = (await response.json()) as { errors?: Record<string, string>; error?: string };

@@ -1,4 +1,10 @@
-export const metadata = { title: "Terms" };
+import { seoFor } from "@/lib/seo";
+
+export const metadata = {
+  title: seoFor("/terms").title,
+  description: seoFor("/terms").description,
+  alternates: { canonical: "/terms" },
+};
 
 export default function TermsPage() {
   return (

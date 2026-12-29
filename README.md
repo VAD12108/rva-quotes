@@ -21,4 +21,4 @@ Add an entry to `src/lib/niches.ts` or `src/lib/insurance-niches.ts`. The home p
 
 ## Admin
 
-`/admin` is limited to a signed-in Grok Bot person. Public pages stay open.
+`/admin` and the lead export stay locked until the owner password is set. Public pages stay open. The password is the `RVA_ADMIN_PASSWORD` secret. It is not stored in this repository.

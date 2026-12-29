@@ -1,10 +1,13 @@
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/JsonLd";
 import { LeadForm } from "@/components/LeadForm";
 import { Photo } from "@/components/Photo";
 import { StickyCta } from "@/components/StickyCta";
 import { brand } from "@/lib/brand";
 import { getNiche, niches } from "@/lib/niches";
 import { nichePhoto, photos } from "@/lib/photos";
+import { faqJsonLd } from "@/lib/schema";
+import { seoFor } from "@/lib/seo";
 
 export function generateStaticParams() {
   return niches.map((niche) => ({ slug: niche.slug }));
@@ -14,7 +17,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const niche = getNiche(slug);
   if (!niche) return { title: "Service" };
-  return { title: niche.name, description: niche.summary };
+  const seo = seoFor(`/${niche.slug}`);
+  return {
+    title: seo.title,
+    description: seo.description,
+    alternates: { canonical: `/${niche.slug}` },
+  };
 }
 
 export default async function NichePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -26,6 +34,7 @@ export default async function NichePage({ params }: { params: Promise<{ slug: st
 
   return (
     <main id="content">
+      <JsonLd data={faqJsonLd(niche.faq)} />
       {photo ? (
         <>
           <link rel="preload" as="image" href={`/photos/${photo.file}-800.webp`} type="image/webp" media="(max-width: 800px)" />

@@ -1,6 +1,12 @@
 import { ReadinessCheck } from "@/components/ReadinessCheck";
 
-export const metadata = { title: "Insurance Readiness Check" };
+import { seoFor } from "@/lib/seo";
+
+export const metadata = {
+  title: seoFor("/readiness").title,
+  description: seoFor("/readiness").description,
+  alternates: { canonical: "/readiness" },
+};
 
 export default function ReadinessPage() {
   return (

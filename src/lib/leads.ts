@@ -14,6 +14,10 @@ export type LeadRecord = {
   consent: boolean;
   fields: Record<string, string | string[]>;
   has_photo: boolean;
+  utm_source: string;
+  utm_medium: string;
+  utm_campaign: string;
+  referrer: string;
 };
 
 type LeadRow = {
@@ -29,6 +33,10 @@ type LeadRow = {
   consent: boolean;
   fields: Record<string, string | string[]> | string;
   has_photo: boolean;
+  utm_source: string;
+  utm_medium: string;
+  utm_campaign: string;
+  referrer: string;
 };
 
 function asIso(value: Date | string): string {
@@ -54,6 +62,10 @@ function mapLead(row: LeadRow): LeadRecord {
     consent: Boolean(row.consent),
     fields: asFields(row.fields),
     has_photo: Boolean(row.has_photo),
+    utm_source: row.utm_source ?? "",
+    utm_medium: row.utm_medium ?? "",
+    utm_campaign: row.utm_campaign ?? "",
+    referrer: row.referrer ?? "",
   };
 }
 
@@ -88,7 +100,7 @@ export async function listLeads(filters: LeadFilters): Promise<LeadRecord[]> {
   const where = clauses.length ? `where ${clauses.join(" and ")}` : "";
   const rows = await sql<LeadRow>(
     `select id, created_at, niche, status, name, phone, email, zip, out_of_area, consent, fields,
-            (photo_bytes is not null) as has_photo
+            (photo_bytes is not null) as has_photo, utm_source, utm_medium, utm_campaign, referrer
      from leads
      ${where}
      order by created_at desc

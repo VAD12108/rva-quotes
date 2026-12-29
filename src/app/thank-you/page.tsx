@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { getNiche } from "@/lib/niches";
 
-export const metadata = { title: "Request received" };
+export const metadata = {
+  title: "Request received",
+  robots: { index: false, follow: false },
+};
 
 export default async function ThankYouPage({
   searchParams,

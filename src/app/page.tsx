@@ -2,12 +2,22 @@ import Link from "next/link";
 import { OptionIcon } from "@/components/OptionIcon";
 import { Photo } from "@/components/Photo";
 import { QuickQuote } from "@/components/QuickQuote";
+import { JsonLd } from "@/components/JsonLd";
 import { brand } from "@/lib/brand";
 import { homeNiches, insuranceNiches } from "@/lib/niches";
+import { agencyJsonLd } from "@/lib/schema";
+import { seoFor } from "@/lib/seo";
+
+export const metadata = {
+  title: { absolute: seoFor("/").title },
+  description: seoFor("/").description,
+  alternates: { canonical: "/" },
+};
 
 export default function HomePage() {
   return (
     <main id="content">
+      <JsonLd data={agencyJsonLd()} />
       <link rel="preload" as="image" href="/photos/monument-800.webp" type="image/webp" media="(max-width: 800px)" />
       <link rel="preload" as="image" href="/photos/monument-1400.webp" type="image/webp" media="(min-width: 801px)" />
       <section className="hero-photo hero-calm">

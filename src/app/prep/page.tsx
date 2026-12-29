@@ -1,8 +1,32 @@
-export const metadata = { title: "Prep guide" };
+import { JsonLd } from "@/components/JsonLd";
+import { faqJsonLd } from "@/lib/schema";
+import { seoFor } from "@/lib/seo";
+
+const prepFaq = [
+  {
+    q: "Does a better-kept house guarantee renewal?",
+    a: "No. An insurer decides whether to accept, renew, or price a policy.",
+  },
+  {
+    q: "Does this site quote insurance?",
+    a: "Yes. A licensed local agent can quote home, auto, home and auto, landlord, condo, and renters coverage through the brokerage. Multiple carriers. No carrier loyalty. We shop it for you. A quote depends on underwriting and carrier approval.",
+  },
+  {
+    q: "Who does the home repairs?",
+    a: "Home-service requests may be shared with partner contractors. Those contractors are expected to hold the licenses their work requires. This site does not perform the repairs.",
+  },
+];
+
+export const metadata = {
+  title: seoFor("/prep").title,
+  description: seoFor("/prep").description,
+  alternates: { canonical: "/prep" },
+};
 
 export default function PrepPage() {
   return (
     <main className="legal" id="content">
+      <JsonLd data={faqJsonLd(prepFaq)} />
       <div className="wrap">
         <p className="eyebrow">Richmond homeowners</p>
         <h1>Insurance prep guide</h1>

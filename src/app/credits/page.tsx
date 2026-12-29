@@ -1,6 +1,12 @@
 import { photos } from "@/lib/photos";
 
-export const metadata = { title: "Photo credits" };
+import { seoFor } from "@/lib/seo";
+
+export const metadata = {
+  title: seoFor("/credits").title,
+  description: seoFor("/credits").description,
+  alternates: { canonical: "/credits" },
+};
 
 export default function CreditsPage() {
   return (

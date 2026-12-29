@@ -1,19 +1,21 @@
-import { requireIdentity } from "../../cursor/identity.js";
+import {
+  ADMIN_COOKIE,
+  adminPasswordConfigured,
+  adminSessionValid,
+  readCookie,
+} from "./admin-password";
 
 const NO_STORE = { "cache-control": "private, no-store" };
 
-export async function requireAdmin(request: Request): Promise<Response | { name: string; email: string }> {
-  const identity = await requireIdentity(request);
-  if (identity instanceof Response) {
-    return new Response(identity.body, {
-      status: identity.status,
-      headers: { ...NO_STORE, "content-type": "application/json" },
-    });
+export async function requireAdmin(request: Request): Promise<Response | { name: string }> {
+  if (!adminPasswordConfigured()) {
+    return Response.json({ error: "The leads dashboard is locked." }, { status: 401, headers: NO_STORE });
   }
-  if (identity.kind !== "person") {
-    return Response.json({ error: "Owner sign-in required." }, { status: 403, headers: NO_STORE });
+  const token = readCookie(request, ADMIN_COOKIE);
+  if (!(await adminSessionValid(token))) {
+    return Response.json({ error: "Owner password required." }, { status: 401, headers: NO_STORE });
   }
-  return { name: identity.name, email: identity.email };
+  return { name: "Owner" };
 }
 
 export function adminJson(data: unknown, status = 200): Response {

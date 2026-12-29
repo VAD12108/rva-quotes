@@ -1,4 +1,10 @@
-export const metadata = { title: "Privacy Policy" };
+import { seoFor } from "@/lib/seo";
+
+export const metadata = {
+  title: seoFor("/privacy").title,
+  description: seoFor("/privacy").description,
+  alternates: { canonical: "/privacy" },
+};
 
 export default function PrivacyPage() {
   return (
@@ -21,6 +27,8 @@ export default function PrivacyPage() {
           <li>Whether the request came from the short Quick Quote form</li>
           <li>A photo, if you upload one</li>
           <li>The fact that you agreed to be contacted</li>
+          <li>The campaign source, medium, and name from the link you used, if those are present</li>
+          <li>The page that referred you, if your browser sends it</li>
         </ul>
         <p>
           We also keep basic technical records needed to run the site and limit spam, such as a hashed form of

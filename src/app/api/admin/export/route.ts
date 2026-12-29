@@ -44,6 +44,10 @@ export async function GET(request: Request) {
     "out_of_area",
     "consent",
     "has_photo",
+    "utm_source",
+    "utm_medium",
+    "utm_campaign",
+    "referrer",
     ...extra,
   ];
   const rows = leads.map((lead) => [
@@ -58,6 +62,10 @@ export async function GET(request: Request) {
     lead.out_of_area ? "yes" : "no",
     lead.consent ? "yes" : "no",
     lead.has_photo ? "yes" : "no",
+    lead.utm_source,
+    lead.utm_medium,
+    lead.utm_campaign,
+    lead.referrer,
     ...extra.map((name) => cell(lead.fields[name])),
   ]);
 
