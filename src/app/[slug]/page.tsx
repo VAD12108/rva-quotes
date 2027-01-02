@@ -6,7 +6,7 @@ import { StickyCta } from "@/components/StickyCta";
 import { getNiche } from "@/lib/niches";
 import { nichePhoto, photos } from "@/lib/photos";
 import { faqJsonLd } from "@/lib/schema";
-import { seoFor } from "@/lib/seo";
+import { seoFor, shareMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -19,6 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: seo.title,
     description: seo.description,
     alternates: { canonical: `/${niche.slug}` },
+    ...shareMetadata(`/${niche.slug}`, seo.title, seo.description),
   };
 }
 

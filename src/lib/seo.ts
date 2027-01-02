@@ -1,3 +1,6 @@
+import type { Metadata } from "next";
+import { brand } from "./brand";
+
 const GROK_SITE_URL = "https://rva-quotes.apps.grok.bot";
 const DEFAULT_SITE_URL = "https://rvaquotes.com";
 
@@ -85,4 +88,29 @@ export function seoFor(path: string) {
 export function canonical(path: string) {
   const siteUrl = getSiteUrl();
   return path === "/" ? siteUrl : `${siteUrl}${path}`;
+}
+
+export function shareImageUrl(): string {
+  return `${getSiteUrl()}/og.jpg`;
+}
+
+/** Open Graph and Twitter tags, including the 1200×630 share image. */
+export function shareMetadata(path: string, title: string, description: string): Pick<Metadata, "openGraph" | "twitter"> {
+  const image = shareImageUrl();
+  return {
+    openGraph: {
+      title,
+      description,
+      url: canonical(path),
+      siteName: brand.name,
+      type: "website",
+      images: [{ url: image, width: 1200, height: 630, type: "image/jpeg", alt: brand.name }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [{ url: image, alt: brand.name }],
+    },
+  };
 }

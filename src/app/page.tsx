@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { brand } from "@/lib/brand";
 import { homeNiches } from "@/lib/niches";
 import { localBusinessJsonLd } from "@/lib/schema";
-import { seoFor } from "@/lib/seo";
+import { seoFor, shareMetadata } from "@/lib/seo";
 
 const homeSeo = seoFor("/");
 
@@ -14,15 +14,7 @@ export const metadata = {
   title: { absolute: homeSeo.title },
   description: homeSeo.description,
   alternates: { canonical: "/" },
-  openGraph: {
-    title: homeSeo.title,
-    description: homeSeo.description,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: homeSeo.title,
-    description: homeSeo.description,
-  },
+  ...shareMetadata("/", homeSeo.title, homeSeo.description),
 };
 
 export default function HomePage() {

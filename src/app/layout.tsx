@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Libre_Baskerville, Source_Sans_3 } from "next/font/google";
+import { Analytics } from "@/components/Analytics";
 import { AttributionCapture } from "@/components/AttributionCapture";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { gaMeasurementId } from "@/lib/analytics";
 import { brand } from "@/lib/brand";
-import { getSiteUrl, seoFor } from "@/lib/seo";
+import { getSiteUrl, seoFor, shareMetadata } from "@/lib/seo";
 import "./globals.css";
 
 const serif = Libre_Baskerville({
@@ -33,23 +35,12 @@ export function generateMetadata(): Metadata {
     },
     description: home.description,
     alternates: { canonical: "/" },
-    openGraph: {
-      title: home.title,
-      description: home.description,
-      url: siteUrl,
-      siteName: brand.name,
-      images: [{ url: "/og.jpg", width: 1200, height: 630, type: "image/jpeg" }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: home.title,
-      description: home.description,
-      images: ["/og.jpg"],
-    },
+    ...shareMetadata("/", home.title, home.description),
   };
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const gaId = gaMeasurementId();
   return (
     <html lang="en">
       <body className={`${serif.variable} ${sans.variable}`}>
@@ -57,6 +48,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to content
         </a>
         <AttributionCapture />
+        {gaId ? <Analytics measurementId={gaId} /> : null}
         <SiteHeader />
         {children}
         <SiteFooter />

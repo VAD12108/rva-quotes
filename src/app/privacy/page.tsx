@@ -12,7 +12,7 @@ export default function PrivacyPage() {
     <main className="legal" id="content">
       <div className="wrap">
         <h1>Privacy Policy</h1>
-        <p>Last updated: December 29, 2026</p>
+        <p>Last updated: January 2, 2027</p>
         <p>
           Richmond Quotes (“we,” “us”) collects home repair and maintenance requests for the Richmond, Virginia
           area. This policy explains what we collect, why we collect it, and who receives it.
@@ -37,6 +37,11 @@ export default function PrivacyPage() {
           We also keep basic technical records needed to run the site and limit spam, such as a hashed form of
           the network address used to submit the form.
         </p>
+        <p>
+          If analytics is turned on, the site may use Google Analytics cookies and similar usage data, such as
+          pages visited, approximate location, and browser or device type. We do not send names, phone numbers,
+          or email addresses to analytics.
+        </p>
 
         <h2>How we use it</h2>
         <p>We use request information to:</p>
@@ -50,6 +55,7 @@ export default function PrivacyPage() {
           <li>Contact you about the request</li>
           <li>Review or decline a request in our internal records</li>
           <li>Protect the site from spam and abuse</li>
+          <li>Understand how the site is used, if analytics is enabled</li>
         </ul>
 
         <h2>Who we share it with</h2>
@@ -61,8 +67,8 @@ export default function PrivacyPage() {
           request with an insurance agent. We do not sell your information as a public mailing list.
         </p>
         <p>
-          We use hosting and database providers to operate the site. They process information only to provide
-          that service.
+          We use hosting, database, email, and analytics providers to operate the site. They process information
+          only to provide that service.
         </p>
 
         <h2>Calls, texts, and email</h2>

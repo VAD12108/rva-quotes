@@ -5,6 +5,8 @@ export type NicheField = {
   label: string;
   type: "select" | "radio" | "checkboxes" | "text" | "tel" | "email" | "zip" | "file" | "date";
   required: boolean;
+  /** Extra questions kept off the short first step. */
+  detail?: boolean;
   options?: FieldOption[];
   hint?: string;
   maxLength?: number;

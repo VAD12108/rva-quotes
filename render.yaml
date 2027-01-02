@@ -35,3 +35,11 @@ services:
           property: connectionString
       - key: RVA_ADMIN_PASSWORD
         sync: false
+      - key: LEAD_ALERT_EMAIL
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: ALERT_FROM_EMAIL
+        sync: false
+      - key: NEXT_PUBLIC_GA_ID
+        sync: false

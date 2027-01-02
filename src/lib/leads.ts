@@ -208,6 +208,51 @@ export async function exportLeadsForTransfer(): Promise<LeadBackup[]> {
   });
 }
 
+export type LeadAlert = {
+  id: string;
+  niche: string;
+  name: string;
+  phone: string;
+  email: string;
+  zip: string;
+  utm_source: string;
+  utm_campaign: string;
+  insuranceOptIn: boolean;
+};
+
+export async function getLeadForAlert(id: string): Promise<LeadAlert | null> {
+  if (!isUuid(id)) return null;
+  const rows = await sql<{
+    id: string;
+    niche: string;
+    name: string;
+    phone: string;
+    email: string;
+    zip: string;
+    fields: Record<string, string | string[]> | string;
+    utm_source: string;
+    utm_campaign: string;
+  }>(
+    `select id, niche, name, phone, email, zip, fields, utm_source, utm_campaign
+     from leads
+     where id = $1`,
+    [id],
+  );
+  const row = rows[0];
+  if (!row) return null;
+  return {
+    id: row.id,
+    niche: row.niche,
+    name: row.name,
+    phone: row.phone,
+    email: row.email,
+    zip: row.zip,
+    utm_source: row.utm_source ?? "",
+    utm_campaign: row.utm_campaign ?? "",
+    insuranceOptIn: wantsInsuranceContact(asFields(row.fields)),
+  };
+}
+
 export async function getLeadPhoto(id: string): Promise<{ mime: string; bytes: Buffer } | null> {
   const rows = await sql<{ photo_mime: string | null; photo_bytes: Buffer | Uint8Array | null }>(
     "select photo_mime, photo_bytes from leads where id = $1",

@@ -1,5 +1,6 @@
 import { rejectCrossSite } from "@/lib/admin-auth";
 import { leadForOptinRequest, parseOptinCookie, recordInsuranceOptIn, hashOptinToken } from "@/lib/insurance-optin";
+import { notifyNewLead } from "@/lib/notify";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -45,6 +46,11 @@ export async function POST(request: Request) {
   const saved = await recordInsuranceOptIn(lead.id, hashOptinToken(parsed.token));
   if (!saved) {
     return Response.json({ error: "This confirmation is no longer available." }, { status: 403, headers: NO_STORE });
+  }
+  try {
+    await notifyNewLead(lead.id, "insurance-optin");
+  } catch {
+    console.error("lead alert failed");
   }
   return Response.json({ ok: true, optedIn: true }, { headers: NO_STORE });
 }
