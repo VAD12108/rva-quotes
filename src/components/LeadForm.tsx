@@ -5,6 +5,7 @@ import Link from "next/link";
 import { appendLeadSource } from "@/lib/attribution";
 import { brand, homeConsentText } from "@/lib/brand";
 import type { Niche, NicheField } from "@/lib/niches";
+import { trackGenerateLead } from "@/lib/track";
 import { isRichmondAreaZip } from "@/lib/zips";
 
 const CONTACT_FIELDS = new Set([
@@ -114,6 +115,7 @@ export function LeadForm({ niche }: { niche: Niche }) {
         setPending(false);
         return;
       }
+      trackGenerateLead(niche.slug);
       window.location.assign(`/thank-you?niche=${encodeURIComponent(niche.slug)}`);
     } catch {
       setFormError("The request could not be sent. Please try again.");
@@ -146,7 +148,10 @@ export function LeadForm({ niche }: { niche: Niche }) {
         if (field.type === "checkboxes") {
           return (
             <fieldset className="field" key={field.name} hidden={hidden}>
-              <legend>{field.label}</legend>
+              <legend>
+                {field.label}
+                {field.required ? "" : " (optional)"}
+              </legend>
               <div className="choices">
                 {field.options?.map((option) => (
                   <label className="choice" key={option.value}>
@@ -163,7 +168,10 @@ export function LeadForm({ niche }: { niche: Niche }) {
         if (field.type === "radio") {
           return (
             <fieldset className="field" key={field.name} hidden={hidden}>
-              <legend>{field.label}</legend>
+              <legend>
+                {field.label}
+                {field.required ? "" : " (optional)"}
+              </legend>
               <div className="choices">
                 {field.options?.map((option) => (
                   <label className="choice" key={option.value}>

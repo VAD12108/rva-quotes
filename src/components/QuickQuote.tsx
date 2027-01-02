@@ -5,6 +5,7 @@ import Link from "next/link";
 import { appendLeadSource } from "@/lib/attribution";
 import { brand, homeConsentText } from "@/lib/brand";
 import { niches } from "@/lib/niches";
+import { trackGenerateLead } from "@/lib/track";
 import { isRichmondAreaZip } from "@/lib/zips";
 
 const choices = [
@@ -72,6 +73,7 @@ export function QuickQuote() {
         return;
       }
       const niche = String(data.get("niche") ?? "");
+      trackGenerateLead(niche);
       window.location.assign(`/thank-you?niche=${encodeURIComponent(niche)}&source=quick-quote`);
     } catch {
       setFormError("The request could not be sent. Please try again.");

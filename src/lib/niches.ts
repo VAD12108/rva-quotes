@@ -2,14 +2,6 @@ import type { FieldOption, Niche, NicheField } from "./niche-types";
 
 export type { FieldOption, Niche, NicheFaq, NicheField } from "./niche-types";
 
-const propertyTypes: FieldOption[] = [
-  { value: "single-family", label: "Single-family" },
-  { value: "townhouse", label: "Townhouse" },
-  { value: "condo", label: "Condo" },
-  { value: "rental", label: "Rental" },
-  { value: "commercial", label: "Commercial" },
-];
-
 const yesNo: FieldOption[] = [
   { value: "yes", label: "Yes" },
   { value: "no", label: "No" },
@@ -48,7 +40,7 @@ export const niches: Niche[] = [
     summary:
       "Leaks, backups, storm water, and mold that need a restoration follow-up.",
     points: [
-      "Say whether water is still standing and which rooms are affected.",
+      "Say which rooms are affected.",
       "Note if the problem is an emergency so a partner can judge how soon to call.",
       "Optional photos help a company understand the damage before they reach you.",
     ],
@@ -68,20 +60,7 @@ export const niches: Niche[] = [
           { value: "fire-or-smoke", label: "Fire or smoke" },
         ],
       },
-      {
-        name: "when_happened",
-        label: "When did it happen?",
-        type: "select",
-        required: true,
-        options: [
-          { value: "today", label: "Today" },
-          { value: "yesterday", label: "Yesterday" },
-          { value: "this-week", label: "This week" },
-          { value: "earlier", label: "Earlier than this week" },
-        ],
-      },
       { name: "emergency", label: "Is this an emergency?", type: "radio", required: true, options: yesNo },
-      { name: "standing_water", label: "Is there standing water?", type: "radio", required: true, options: yesNo },
       {
         name: "affected_areas",
         label: "Which areas are affected?",
@@ -96,7 +75,6 @@ export const niches: Niche[] = [
           { value: "whole-home", label: "Whole home" },
         ],
       },
-      { name: "property_type", label: "Property type", type: "select", required: true, options: propertyTypes },
       {
         name: "occupancy",
         label: "Are you the owner or a renter?",
@@ -107,18 +85,6 @@ export const niches: Niche[] = [
           { value: "renter", label: "Renter" },
         ],
       },
-      {
-        name: "insurance_claim",
-        label: "Insurance claim",
-        type: "select",
-        required: true,
-        options: [
-          { value: "filed", label: "A claim is already filed" },
-          { value: "planned", label: "I plan to file a claim" },
-          { value: "no", label: "No claim filed or planned" },
-          { value: "unsure", label: "Not sure" },
-        ],
-      },
       ...contactFields,
       {
         name: "street_address",
@@ -127,18 +93,6 @@ export const niches: Niche[] = [
         required: false,
         maxLength: 120,
         hint: "Optional. Helps a partner confirm the property.",
-      },
-      {
-        name: "best_time",
-        label: "Best time to call",
-        type: "select",
-        required: true,
-        options: [
-          { value: "morning", label: "Morning" },
-          { value: "afternoon", label: "Afternoon" },
-          { value: "evening", label: "Evening" },
-          { value: "anytime", label: "Anytime" },
-        ],
       },
       {
         name: "photo",
@@ -208,7 +162,7 @@ export const niches: Niche[] = [
         name: "roof_type",
         label: "Roof type",
         type: "select",
-        required: true,
+        required: false,
         options: [
           { value: "asphalt", label: "Asphalt" },
           { value: "metal", label: "Metal" },
@@ -221,7 +175,7 @@ export const niches: Niche[] = [
         name: "roof_age",
         label: "Roof age",
         type: "select",
-        required: true,
+        required: false,
         options: [
           { value: "under-5", label: "Under 5 years" },
           { value: "5-10", label: "5 to 10 years" },
@@ -242,7 +196,6 @@ export const niches: Niche[] = [
           { value: "researching", label: "Just researching" },
         ],
       },
-      { name: "property_type", label: "Property type", type: "select", required: true, options: propertyTypes },
       {
         name: "decision_maker",
         label: "Are you the owner or an authorized decision-maker?",
@@ -250,7 +203,7 @@ export const niches: Niche[] = [
         required: true,
         options: yesNo,
       },
-      { name: "insurance_claim", label: "Is an insurance claim involved?", type: "radio", required: true, options: yesNo },
+      { name: "insurance_claim", label: "Is an insurance claim involved?", type: "radio", required: false, options: yesNo },
       {
         name: "budget",
         label: "Budget range",
@@ -322,24 +275,11 @@ export const niches: Niche[] = [
         name: "foundation_type",
         label: "Foundation type",
         type: "select",
-        required: true,
+        required: false,
         options: [
           { value: "crawl-space", label: "Crawl space" },
           { value: "basement", label: "Basement" },
           { value: "slab", label: "Slab" },
-          { value: "not-sure", label: "Not sure" },
-        ],
-      },
-      {
-        name: "home_age",
-        label: "Home age",
-        type: "select",
-        required: true,
-        options: [
-          { value: "under-10", label: "Under 10 years" },
-          { value: "10-25", label: "10 to 25 years" },
-          { value: "26-50", label: "26 to 50 years" },
-          { value: "over-50", label: "Over 50 years" },
           { value: "not-sure", label: "Not sure" },
         ],
       },
@@ -359,11 +299,10 @@ export const niches: Niche[] = [
         name: "prior_work",
         label: "Has anyone already inspected or repaired this?",
         type: "radio",
-        required: true,
+        required: false,
         options: yesNo,
       },
       { name: "owner", label: "Are you the owner?", type: "radio", required: true, options: yesNo },
-      { name: "property_type", label: "Property type", type: "select", required: true, options: propertyTypes },
       {
         name: "budget",
         label: "Budget range",
@@ -434,7 +373,7 @@ export const niches: Niche[] = [
         name: "system_type",
         label: "System type",
         type: "select",
-        required: true,
+        required: false,
         options: [
           { value: "heat-pump", label: "Heat pump" },
           { value: "gas-furnace-ac", label: "Gas furnace + AC" },
@@ -443,22 +382,7 @@ export const niches: Niche[] = [
           { value: "not-sure", label: "Not sure" },
         ],
       },
-      {
-        name: "system_age",
-        label: "System age",
-        type: "select",
-        required: true,
-        options: [
-          { value: "under-5", label: "Under 5 years" },
-          { value: "5-10", label: "5 to 10 years" },
-          { value: "11-15", label: "11 to 15 years" },
-          { value: "16-20", label: "16 to 20 years" },
-          { value: "over-20", label: "Over 20 years" },
-          { value: "not-sure", label: "Not sure" },
-        ],
-      },
       { name: "emergency", label: "Is this an emergency?", type: "radio", required: true, options: yesNo },
-      { name: "property_type", label: "Property type", type: "select", required: true, options: propertyTypes },
       { name: "owner", label: "Are you the owner?", type: "radio", required: true, options: yesNo },
       ...contactFields,
     ],
@@ -498,7 +422,7 @@ export const niches: Niche[] = [
       "Cleaning, guards, repair, and replacement so water can leave the roof and foundation.",
     points: [
       "Say whether you need cleaning, guards, a repair, or a replacement.",
-      "Stories and the last cleaning help a partner judge the visit.",
+      "Stories help a partner judge the visit.",
       "Linear feet or home size is optional if you do not know it.",
     ],
     localNote:
@@ -536,29 +460,6 @@ export const niches: Niche[] = [
         hint: "Optional. For example, 150 linear feet or 1,800 sq ft.",
       },
       {
-        name: "last_cleaned",
-        label: "When were the gutters last cleaned?",
-        type: "select",
-        required: true,
-        options: [
-          { value: "within-6-months", label: "Within 6 months" },
-          { value: "6-12-months", label: "6 to 12 months ago" },
-          { value: "1-2-years", label: "1 to 2 years ago" },
-          { value: "over-2-years", label: "More than 2 years ago" },
-          { value: "never-or-unsure", label: "Never, or not sure" },
-        ],
-      },
-      {
-        name: "schedule",
-        label: "One-time or recurring?",
-        type: "radio",
-        required: true,
-        options: [
-          { value: "one-time", label: "One-time" },
-          { value: "recurring", label: "Recurring" },
-        ],
-      },
-      {
         name: "urgency",
         label: "How soon?",
         type: "select",
@@ -570,7 +471,6 @@ export const niches: Niche[] = [
           { value: "researching", label: "Just researching" },
         ],
       },
-      { name: "property_type", label: "Property type", type: "select", required: true, options: propertyTypes },
       { name: "owner", label: "Are you the owner?", type: "radio", required: true, options: yesNo },
       ...contactFields,
     ],
@@ -677,14 +577,13 @@ export const niches: Niche[] = [
         maxLength: 20,
         hint: "Optional.",
       },
-      { name: "pets", label: "Are there pets in the home?", type: "radio", required: true, options: yesNo },
+      { name: "pets", label: "Are there pets in the home?", type: "radio", required: false, options: yesNo },
       {
         name: "preferred_start",
         label: "Preferred start date",
         type: "date",
-        required: true,
+        required: false,
       },
-      { name: "property_type", label: "Property type", type: "select", required: true, options: propertyTypes },
       ...contactFields,
     ],
     faq: [

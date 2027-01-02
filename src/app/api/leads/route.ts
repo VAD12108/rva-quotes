@@ -108,7 +108,11 @@ export async function POST(request: Request) {
     ],
   );
   await sql("insert into lead_rate_limits (ip_hash) values ($1)", [ipHash]);
-  await notifyNewLead(id);
+  try {
+    await notifyNewLead(id);
+  } catch {
+    console.error("lead alert failed");
+  }
 
   return Response.json(
     { ok: true, niche: lead.niche },
