@@ -8,20 +8,15 @@ import type { Niche, NicheField } from "@/lib/niches";
 import { trackGenerateLead } from "@/lib/track";
 import { isRichmondAreaZip } from "@/lib/zips";
 
-const CONTACT_FIELDS = new Set([
-  "zip",
-  "name",
-  "phone",
-  "email",
-  "street_address",
-  "property_address",
-  "best_time",
-  "photo",
-]);
+const CONTACT_FIELDS = new Set(["zip", "name", "phone", "email"]);
 
 function stepFor(field: NicheField, niche: Niche): 1 | 2 {
   if (niche.category === "prep" && field.name === "zip") return 1;
   return CONTACT_FIELDS.has(field.name) ? 2 : 1;
+}
+
+function isDetailField(field: NicheField): boolean {
+  return Boolean(field.detail) || (!field.required && !CONTACT_FIELDS.has(field.name) && field.type !== "zip");
 }
 
 export function LeadForm({ niche }: { niche: Niche }) {
@@ -30,8 +25,12 @@ export function LeadForm({ niche }: { niche: Niche }) {
   const [zipWarning, setZipWarning] = useState("");
   const [formError, setFormError] = useState("");
   const [pending, setPending] = useState(false);
+  const [detailsOpen, setDetailsOpen] = useState(false);
 
   const fields = useMemo(() => niche.fields, [niche]);
+  const primaryFields = fields.filter((field) => stepFor(field, niche) === 1 && !isDetailField(field));
+  const detailFields = fields.filter((field) => isDetailField(field));
+  const contactFields = fields.filter((field) => stepFor(field, niche) === 2);
 
   function checkZip(value: string) {
     const zip = value.trim();
@@ -47,8 +46,8 @@ export function LeadForm({ niche }: { niche: Niche }) {
   function validateStep(form: HTMLFormElement, current: 1 | 2): boolean {
     const nextErrors: Record<string, string> = {};
     const data = new FormData(form);
-    for (const field of fields) {
-      if (stepFor(field, niche) !== current) continue;
+    const currentFields = current === 1 ? [...primaryFields, ...detailFields] : contactFields;
+    for (const field of currentFields) {
       if (field.type === "checkboxes") {
         if (field.required && data.getAll(field.name).length === 0) {
           nextErrors[field.name] = "Choose at least one option.";
@@ -123,6 +122,71 @@ export function LeadForm({ niche }: { niche: Niche }) {
     }
   }
 
+  function renderField(field: NicheField, hidden: boolean) {
+    const error = errors[field.name];
+    const taps = field.type === "radio" || field.type === "checkboxes";
+
+    if (taps) {
+      const inputType = field.type === "checkboxes" ? "checkbox" : "radio";
+      return (
+        <fieldset className="field" key={field.name} hidden={hidden}>
+          <legend>{field.label}</legend>
+          <div className="tap-grid">
+            {field.options?.map((option) => (
+              <label className="tap-pick" key={option.value}>
+                <input type={inputType} name={field.name} value={option.value} />
+                <span>{option.label}</span>
+              </label>
+            ))}
+          </div>
+          {error ? <p className="error">{error}</p> : null}
+        </fieldset>
+      );
+    }
+
+    if (field.type === "file") {
+      return (
+        <label className="field" key={field.name} hidden={hidden}>
+          <span className="label">{field.label}</span>
+          <input name={field.name} type="file" accept="image/jpeg,image/png,image/webp" />
+          {field.hint ? <p className="hint">{field.hint}</p> : null}
+          {error ? <p className="error">{error}</p> : null}
+        </label>
+      );
+    }
+
+    return (
+      <label className="field" key={field.name} hidden={hidden}>
+        <span className="label">{field.label}</span>
+        <input
+          name={field.name}
+          type={field.type === "zip" ? "text" : field.type}
+          inputMode={field.type === "zip" || field.type === "tel" ? "numeric" : undefined}
+          autoComplete={
+            field.name === "name"
+              ? "name"
+              : field.name === "email"
+                ? "email"
+                : field.name === "phone"
+                  ? "tel"
+                  : field.name === "zip"
+                    ? "postal-code"
+                    : field.name === "street_address"
+                      ? "street-address"
+                      : "on"
+          }
+          maxLength={field.maxLength}
+          onBlur={field.type === "zip" ? (event) => checkZip(event.currentTarget.value) : undefined}
+          onChange={field.type === "zip" ? (event) => checkZip(event.currentTarget.value) : undefined}
+        />
+        {field.hint ? <p className="hint">{field.hint}</p> : null}
+        {field.name === "phone" ? <p className="hint">{brand.contractorShareNote}</p> : null}
+        {field.type === "zip" && zipWarning ? <p className="warning">{zipWarning}</p> : null}
+        {error ? <p className="error">{error}</p> : null}
+      </label>
+    );
+  }
+
   return (
     <form className="form card" id="request-form" onSubmit={onSubmit} noValidate>
       <input type="hidden" name="niche" value={niche.slug} />
@@ -142,115 +206,21 @@ export function LeadForm({ niche }: { niche: Niche }) {
         <p className="hint">{step === 1 ? "Tell us about the job." : "How should we reach you?"}</p>
       </div>
 
-      {fields.map((field) => {
-        const error = errors[field.name];
-        const hidden = stepFor(field, niche) !== step;
-        if (field.type === "checkboxes") {
-          return (
-            <fieldset className="field" key={field.name} hidden={hidden}>
-              <legend>
-                {field.label}
-                {field.required ? "" : " (optional)"}
-              </legend>
-              <div className="choices">
-                {field.options?.map((option) => (
-                  <label className="choice" key={option.value}>
-                    <input type="checkbox" name={field.name} value={option.value} />
-                    {option.label}
-                  </label>
-                ))}
-              </div>
-              {error ? <p className="error">{error}</p> : null}
-            </fieldset>
-          );
-        }
+      {primaryFields.map((field) => renderField(field, step !== 1))}
 
-        if (field.type === "radio") {
-          return (
-            <fieldset className="field" key={field.name} hidden={hidden}>
-              <legend>
-                {field.label}
-                {field.required ? "" : " (optional)"}
-              </legend>
-              <div className="choices">
-                {field.options?.map((option) => (
-                  <label className="choice" key={option.value}>
-                    <input type="radio" name={field.name} value={option.value} />
-                    {option.label}
-                  </label>
-                ))}
-              </div>
-              {error ? <p className="error">{error}</p> : null}
-            </fieldset>
-          );
-        }
+      {detailFields.length > 0 ? (
+        <details
+          className="optional-details"
+          hidden={step !== 1}
+          open={detailsOpen}
+          onToggle={(event) => setDetailsOpen(event.currentTarget.open)}
+        >
+          <summary>Add details (optional)</summary>
+          <div className="optional-details-body">{detailFields.map((field) => renderField(field, false))}</div>
+        </details>
+      ) : null}
 
-        if (field.type === "select") {
-          return (
-            <label className="field" key={field.name} hidden={hidden}>
-              <span className="label">
-                {field.label}
-                {field.required ? "" : " (optional)"}
-              </span>
-              <select name={field.name} defaultValue="">
-                <option value="">{field.required ? "Choose one" : "No preference"}</option>
-                {field.options?.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-              {field.hint ? <p className="hint">{field.hint}</p> : null}
-              {error ? <p className="error">{error}</p> : null}
-            </label>
-          );
-        }
-
-        if (field.type === "file") {
-          return (
-            <label className="field" key={field.name} hidden={hidden}>
-              <span className="label">{field.label} (optional)</span>
-              <input name={field.name} type="file" accept="image/jpeg,image/png,image/webp" />
-              {field.hint ? <p className="hint">{field.hint}</p> : null}
-              {error ? <p className="error">{error}</p> : null}
-            </label>
-          );
-        }
-
-        return (
-          <label className="field" key={field.name} hidden={hidden}>
-            <span className="label">
-              {field.label}
-              {field.required ? "" : " (optional)"}
-            </span>
-            <input
-              name={field.name}
-              type={field.type === "zip" ? "text" : field.type}
-              inputMode={field.type === "zip" || field.type === "tel" ? "numeric" : undefined}
-              autoComplete={
-                field.name === "name"
-                  ? "name"
-                  : field.name === "email"
-                    ? "email"
-                    : field.name === "phone"
-                      ? "tel"
-                      : field.name === "zip"
-                        ? "postal-code"
-                        : field.name === "street_address"
-                          ? "street-address"
-                          : "on"
-              }
-              maxLength={field.maxLength}
-              onBlur={field.type === "zip" ? (event) => checkZip(event.currentTarget.value) : undefined}
-              onChange={field.type === "zip" ? (event) => checkZip(event.currentTarget.value) : undefined}
-            />
-            {field.hint ? <p className="hint">{field.hint}</p> : null}
-            {field.name === "phone" ? <p className="hint">{brand.contractorShareNote}</p> : null}
-            {field.type === "zip" && zipWarning ? <p className="warning">{zipWarning}</p> : null}
-            {error ? <p className="error">{error}</p> : null}
-          </label>
-        );
-      })}
+      {contactFields.map((field) => renderField(field, step !== 2))}
 
       <div hidden={step !== 2}>
         <label className="consent">
